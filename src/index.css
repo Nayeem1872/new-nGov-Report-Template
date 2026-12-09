@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+.ca-cell {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.3rem;
+  color: #0f172a;
+  border-radius: 0.25rem;
+}
+.ca-cell:hover {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+}
+.ca-cell:focus {
+  outline: none;
+  border-color: #059669;
+  background: #fff;
+}
+.ca-cell.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 4.5rem;
+}
+.ca-cell.txt {
+  text-align: left;
+  min-width: 6rem;
+}
+.ca-cell.long {
+  text-align: left;
+  min-width: 11rem;
+  resize: vertical;
+}

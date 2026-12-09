@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nGov — Solving Complex Nested Designs &amp; Multi-Mode Excel Export (White Theme)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .ca-cell { width: 100%; border: 1px solid transparent; background: transparent; padding: .2rem .35rem; font-size: .75rem; line-height: 1.3rem; color: #0f172a; border-radius: .25rem; }
+    .ca-cell:hover { border-color: #a7f3d0; background: #ecfdf5; }
+    .ca-cell:focus { outline: none; border-color: #059669; background: #fff; }
+    .ca-cell.num { text-align: right; font-variant-numeric: tabular-nums; min-width: 4.5rem; }
+    .ca-cell.txt { text-align: left; min-width: 6rem; }
+    .ca-cell.long { text-align: left; min-width: 11rem; resize: vertical; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased m-0 p-0">
+  <div class="max-w-[1460px] mx-auto p-3 sm:p-5 space-y-4 min-w-0">
+
+    <!-- Top White Enterprise Header -->
+    <header class="bg-white border border-slate-200 shadow-sm rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div class="h-9 w-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+            nG
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base font-semibold text-slate-900 truncate">Complex Design Solver · E2E_BB_5COL &amp; Official BB .xlsx</h1>
+              <span class="px-2 py-0.5 rounded-md border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-medium">100% Manual Solution</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Same inspection input data compiles to crisp white HTML Print (no squeezed numbers), Auto-Merged .xlsx, or 4-Mode BB Workbook Mapping
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="addYearRow()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">
+            + Add ২০২৫ Year Sub-Row
+          </button>
+          <button type="button" onclick="toggleSecondGroup()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">
+            Toggle 2nd Group Section
+          </button>
+          <button type="button" onclick="resetDemo()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium hover:bg-emerald-700">
+            Reset Complex Sample
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+        <nav class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
+          <button type="button" id="tabBtn-auto" onclick="setMode('auto')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-emerald-600 bg-emerald-600 text-white">
+            Case A · nGov Complex Layout → Auto-Merged .xlsx (Your Screenshot)
+          </button>
+          <button type="button" id="tabBtn-bbmap" onclick="setMode('bbmap')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            Case B · Pre-Built BB .xlsx Workbook → 4-Mode Complex Mapper
+          </button>
+          <button type="button" id="tabBtn-access" onclick="setMode('access')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            Case C · Row / Column Access → What Each User Sees
+          </button>
+          <button type="button" id="tabBtn-branch" onclick="setMode('branch')"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            Case D · রূপসী শাখা → Only 5 Fields Filled (মোট / হার Auto)
+          </button>
+        </nav>
+        <span id="toastText" class="text-xs font-medium text-emerald-700"></span>
+      </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- CASE A: NGOV COMPLEX DESIGN (E2E_BB_5COL) -> PRINT HTML + AUTO .XLSX    -->
+    <!-- ======================================================================= -->
+    <section id="view-auto" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-4 items-start">
+
+        <!-- Left Manual Structure Controls -->
+        <aside class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-4 min-w-0">
+          <div class="space-y-1 pb-2.5 border-b border-slate-200">
+            <h2 class="text-sm font-semibold text-slate-900">Manual Complex Layout Controls</h2>
+            <p class="text-xs text-slate-600">Adjust structure manually — both HTML Print &amp; Excel `.xlsx` re-merge cleanly.</p>
+          </div>
+
+          <!-- 1. Multi-Tier Headers -->
+          <div class="space-y-2 text-xs">
+            <p class="font-semibold text-slate-800">1 · Tiered Super-Headers (`columnGroups`)</p>
+            <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+              <span class="text-slate-800">Show Top Tier Header Group</span>
+              <input id="optSuperHeader" type="checkbox" checked onchange="renderAllCaseA()" class="accent-emerald-600" />
+            </label>
+            <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
+              <label class="block text-slate-600">Super-Header Bangla Title</label>
+              <input id="superHeaderInput" type="text" value="ব্যবস্থাপনা ও শাখা কর্তৃপক্ষের পরিপালন" oninput="renderAllCaseA()"
+                class="w-full rounded border border-slate-300 bg-white text-slate-900 px-2 py-1 text-xs focus:outline-none focus:border-emerald-600" />
+            </div>
+          </div>
+
+          <!-- 2. Group Section Banners -->
+          <div class="space-y-2 text-xs">
+            <p class="font-semibold text-slate-800">2 · Body Section Banners (`rowGroups`)</p>
+            <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+              <span class="text-slate-800">Full-Width Section Divider Rows</span>
+              <input id="optRowGroups" type="checkbox" checked onchange="renderAllCaseA()" class="accent-emerald-600" />
+            </label>
+          </div>
+
+          <!-- 3. How Nested CellSubTable Renders -->
+          <div class="space-y-2 text-xs">
+            <p class="font-semibold text-slate-800">3 · Fix Squeezed Sub-Table Strategy</p>
+            <div class="space-y-1.5">
+              <label class="flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                <input type="radio" name="subMode" value="EXCEL_AUTO" checked onchange="renderAllCaseA()" class="mt-0.5 accent-emerald-600" />
+                <div>
+                  <span class="font-semibold text-slate-900 block">Auto-Expand in Excel + Sibling Vertical Merge</span>
+                  <span class="text-slate-600">No squeezed text — sub-table uses real numeric cells &amp; auto-merges neighbor columns.</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                <input type="radio" name="subMode" value="FLATTEN_ROLLUP" onchange="renderAllCaseA()" class="mt-0.5 accent-emerald-600" />
+                <div>
+                  <span class="font-semibold text-slate-900 block">Roll Up Years Into Clean Summary Columns</span>
+                  <span class="text-slate-600">Collapses ২০২২–২০২৪ into flat branch summary numbers if BB asks for 1 row/branch.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4. Excel Merge Diagnostics -->
+          <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 space-y-1.5 text-xs">
+            <p class="font-semibold text-emerald-950">Engine Output Guarantees</p>
+            <p id="mergeStatsText" class="text-slate-700"></p>
+            <p class="text-emerald-700 font-semibold">Zero manual Excel cell mapping required for nGov layouts.</p>
+          </div>
+        </aside>
+
+        <!-- Right Dual View: Compiled Excel Grid + Clean White HTML Print View -->
+        <main class="space-y-4 min-w-0">
+
+          <!-- Output Sub-Switcher -->
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+              <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 overflow-x-auto max-w-full">
+                <button type="button" id="subViewBtn-excel" onclick="setCaseASubView('excel')"
+                  class="px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 text-white shadow-sm whitespace-nowrap">
+                  1 · Compiled Excel (.xlsx) Grid &amp; Merges
+                </button>
+                <button type="button" id="subViewBtn-html" onclick="setCaseASubView('html')"
+                  class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap">
+                  2 · HTML / Print View (No Wrapped Numbers)
+                </button>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">✏️ এখন যেকোনো ঘরে সরাসরি টাইপ করা যায় — মোট ও হার নিজে থেকেই বদলায়</span>
+            </div>
+
+            <!-- SUBVIEW 1: COMPILED EXCEL GRID -->
+            <div id="caseA-excel" class="space-y-3">
+              <!-- Live Excel Formula & Merge Inspector Bar -->
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span id="xlInspectorCell" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono font-semibold">A6:A9</span>
+                  <span id="xlInspectorRule" class="font-mono text-slate-800 break-all">Auto Vertical Merge (4 rows) ← Unit.Name ("রূপসী শাখা")</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium shrink-0">Real `.xlsx` Numeric Types + Formulas</span>
+              </div>
+
+              <div class="rounded-lg border border-emerald-300 bg-emerald-50 p-2.5 space-y-1.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-semibold text-emerald-950">Case A → Case D</span>
+                  <select id="handoffRow" class="rounded-md border border-emerald-300 bg-white px-1.5 py-1 text-xs text-slate-900"></select>
+                  <span class="text-emerald-900">→</span>
+                  <select id="handoffUser" class="rounded-md border border-emerald-300 bg-white px-1.5 py-1 text-xs text-slate-900"></select>
+                  <button type="button" onclick="sendToCaseD()" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium hover:bg-emerald-700">Assign &amp; open Case D →</button>
+                </div>
+                <div id="handoffFields" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-emerald-950"></div>
+                <p class="text-[11px] text-emerald-800">বাম দিকের সারি নম্বরে ক্লিক করলেও সারিটি বাছা হয়। যে কলামগুলো tick করবেন, ঠিক সেগুলোই ওই ব্যক্তি Case D-তে লিখতে পাবেন — বাকি সব লুকানো থাকবে।</p>
+              </div>
+
+              <div class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+                <table id="compiledExcelTable" class="w-full border-collapse text-xs bg-white text-slate-900"></table>
+              </div>
+            </div>
+
+            <!-- SUBVIEW 2: CLEAN WHITE HTML / PRINT PREVIEW -->
+            <div id="caseA-html" class="hidden space-y-3 bg-white text-neutral-900 p-2 sm:p-4 rounded-lg border border-slate-200">
+              <div class="text-center space-y-1">
+                <h3 class="text-sm font-bold text-neutral-900">বাংলাদেশ ব্যাংক কর্তৃক পরিচালিত বিশেষ পরিদর্শন প্রতিবেদনের পরিপালন প্রতিবেদন</h3>
+                <p class="text-xs text-neutral-600">প্রধান কার্যালয়, ঢাকা · সূত্র: DBI-1/B-2/2026/1429 · Fixed wrapping (`whitespace-nowrap tabular-nums` + min column widths)</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table id="cleanHtmlTable" class="w-full border-collapse text-xs bg-white text-neutral-900"></table>
+              </div>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- CASE B: COMPLEX OFFICIAL BB .XLSX WORKBOOK -> 4-MODE MANUAL MAPPER      -->
+    <!-- ======================================================================= -->
+    <section id="view-bbmap" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] gap-4 items-start">
+
+        <!-- Left 4-Mode Strategy Selector -->
+        <aside class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">Pre-Built BB Workbook? Use 4 Manual Map Modes</h2>
+            <p class="text-xs text-slate-600">
+              When Bangladesh Bank gives you a locked multi-sheet `.xlsx` (e.g. 47-sheet RBS), pick how data injects without breaking BB formatting:
+            </p>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <button type="button" onclick="setBbMode('FIXED_CELL')" id="bbModeBtn-FIXED_CELL"
+              class="w-full text-left p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+              <span class="font-semibold text-slate-900 block">1 · FIXED_CELL (Scalar Cell)</span>
+              <span class="text-slate-600 block">Write statement date, ref no, or single KPI into exact coordinate (`C4`).</span>
+            </button>
+
+            <button type="button" onclick="setBbMode('INSERT_ROWS')" id="bbModeBtn-INSERT_ROWS"
+              class="w-full text-left p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+              <span class="font-semibold text-slate-900 block">2 · INSERT_ROWS (Flat List)</span>
+              <span class="text-slate-600 block">Insert dynamic rows at `Row 10`; shifts BB totals &amp; signatures downward automatically.</span>
+            </button>
+
+            <button type="button" onclick="setBbMode('KEYED_MATRIX')" id="bbModeBtn-KEYED_MATRIX"
+              class="w-full text-left p-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 space-y-1">
+              <span class="font-semibold text-emerald-800 block">3 · KEYED_MATRIX (Complex BB Tables · Recommended)</span>
+              <span class="text-slate-700 block">Matches fixed rows by label/code in Col A (`২০২২`, `Agri Loans`) — jumps safely over merged section banners &amp; blank spacers.</span>
+            </button>
+
+            <button type="button" onclick="setBbMode('REPEAT_BLOCK')" id="bbModeBtn-REPEAT_BLOCK"
+              class="w-full text-left p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
+              <span class="font-semibold text-slate-900 block">4 · REPEAT_BLOCK (Master-Detail BB Layout)</span>
+              <span class="text-slate-600 block">Select a multi-row merged block (`Rows 8..10`) once — clones that exact merged pattern per branch on export.</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Interactive BB Sheet Visualizer -->
+        <main class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+            <div>
+              <h3 id="bbCanvasTitle" class="text-sm font-semibold text-slate-900">Mode 3: KEYED_MATRIX — Injects Safely Around Merged Banners</h3>
+              <p id="bbCanvasDesc" class="text-xs text-slate-600">Even if Bangladesh Bank has section dividers, subheaders, and formulas in random rows, lookup by key never hits the wrong row.</p>
+            </div>
+            <button type="button" onclick="simulateBbInject()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 shrink-0">
+              Simulate Inject Values
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+            <table id="bbSheetTable" class="w-full border-collapse text-xs font-mono bg-white text-slate-900"></table>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- CASE C: ROW / COLUMN ACCESS CONTROL -> PER-USER FIELD FORM + SHARED TABLE -->
+    <!-- ======================================================================= -->
+    <section id="view-access" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-sm font-semibold text-slate-900">Row &amp; Column Access Control — one policy for every situation</h2>
+            <p class="text-xs text-slate-600 max-w-3xl">
+              Admin decides <span class="font-medium text-slate-800">which rows</span> and <span class="font-medium text-slate-800">which columns</span> a person gets, and for each column picks <em>Hidden</em>, <em>View only</em> or <em>Edit</em>. The second tab is exactly what that person sees: their own field form plus <span class="font-medium text-slate-800">the same main report table as Case A</span> — every keystroke lands straight in it.
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 overflow-x-auto max-w-full">
+            <button type="button" id="subViewBtn-accessadmin" onclick="setAccessSubView('admin')"
+              class="px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 text-white shadow-sm whitespace-nowrap">
+              1 · Admin · Row / Column Access Matrix
+            </button>
+            <button type="button" id="subViewBtn-accessuser" onclick="setAccessSubView('user')"
+              class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap">
+              2 · User View · Fill Fields → Auto-Filled Table
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN: ROW SCOPE + COLUMN PERMISSION MATRIX -->
+      <div id="access-admin">
+        <div class="grid grid-cols-1 lg:grid-cols-[400px_minmax(0,1fr)] gap-4 items-start">
+          <aside class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-4 min-w-0">
+            <div class="space-y-1 pb-2.5 border-b border-slate-200">
+              <h2 class="text-sm font-semibold text-slate-900">Who gets access?</h2>
+              <p class="text-xs text-slate-600">Pick a person, then set their rows and per-column rights.</p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-slate-800">1 · People</p>
+              <div id="accessUserPicker" class="space-y-1.5"></div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-slate-800">2 · Row scope</p>
+              <div id="accessRowScope" class="space-y-1.5"></div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-slate-800">3 · Extra right</p>
+              <div id="accessExtraRights"></div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-slate-800">4 · Quick presets</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applyAccessPreset('branch')" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">Branch officer</button>
+                <button type="button" onclick="applyAccessPreset('compliance')" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">Compliance head</button>
+                <button type="button" onclick="applyAccessPreset('entry')" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">Data entry</button>
+                <button type="button" onclick="applyAccessPreset('auditor')" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-800 font-medium hover:bg-slate-100">Auditor (read-only)</button>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 space-y-1 text-xs">
+              <p class="font-semibold text-emerald-950">Effective policy</p>
+              <p id="accessSummary" class="text-slate-700"></p>
+              <p class="text-emerald-700 font-semibold">The same rules drive the form, the table and the export.</p>
+            </div>
+          </aside>
+
+          <main class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-slate-200">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Column permissions for this person</h3>
+                <p class="text-xs text-slate-600">Hidden columns never leave the server — no masked placeholder, only removed from the table, form and export.</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium shrink-0">HIDE / VIEW / EDIT</span>
+            </div>
+            <div id="accessMatrixWrap"></div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-900">Your report has a different column? Add it and assign who fills it.</p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input id="newColName" type="text" placeholder="কলামের নাম (e.g. মেয়াদ / সম্মতি)"
+                  class="flex-1 min-w-[150px] rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:outline-none focus:border-emerald-600" />
+                <select id="newColType" class="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900">
+                  <option value="text">text</option>
+                  <option value="number">number</option>
+                  <option value="checkbox">checkbox</option>
+                </select>
+                <button type="button" onclick="addAccessColumn()" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium hover:bg-emerald-700">+ Add column</button>
+              </div>
+              <p class="text-[11px] text-slate-600">নতুন কলামটি শুরুতে শুধু আপনি যাঁকে preview করছেন সেই ব্যক্তি লিখতে পারবেন — বাকিদের matrix থেকে assign করুন।</p>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-700">
+              <span class="font-semibold text-slate-900">Rule of thumb:</span> rows decide <em>whose</em> data a person works on; columns decide <em>what</em> they may see or change inside each row. Rows can be scoped by branch, by the whole report, or hand-picked one by one.
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <!-- USER: WHAT THAT PERSON ACTUALLY SEES AND FILLS -->
+      <div id="access-user" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 items-start">
+          <aside class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-4 min-w-0">
+            <div id="accessUserBanner" class="space-y-3"></div>
+            <div id="accessUserForm" class="space-y-3"></div>
+          </aside>
+
+          <main class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">Main report table — same grid as Case A, filtered to this person</h3>
+                <p class="text-xs text-slate-600">Section banners, merged branch cells and year sub-rows stay intact; hidden columns are absent, read-only columns stay locked, and rows outside their scope never appear.</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium shrink-0">Live · form writes into table</span>
+            </div>
+            <div class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+              <table id="accessUserTable" class="w-full border-collapse text-xs bg-white text-slate-900"></table>
+            </div>
+            <p id="accessUserNote" class="text-xs text-slate-600"></p>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- CASE D: ONE BRANCH FILLS ONLY 5 NUMERIC FIELDS -> MAIN REPORT          -->
+    <!-- ======================================================================= -->
+    <section id="view-branch" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-4 items-start">
+        <aside class="bg-white border border-slate-200 shadow-sm rounded-xl p-3 space-y-3 min-w-0">
+          <div id="branchIdentity"></div>
+          <div id="branchRowPicker" class="space-y-1.5"></div>
+        </aside>
+
+        <main class="space-y-4 min-w-0">
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900">আপনার ঘর</h3>
+              <p id="branchSaveState" class="text-[11px] text-slate-500">সবুজ ঘরে টাইপ করুন</p>
+            </div>
+            <div id="branchRowFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div id="branchEntryTableWrap" class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+              <table id="branchEntryTable" class="w-full border-collapse text-xs bg-white text-slate-900"></table>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-3 space-y-2">
+            <h3 class="text-sm font-semibold text-slate-900">মূল রিপোর্ট — লেখা এখানেই জমা হয়</h3>
+            <div class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+              <table id="branchReportTable" class="w-full border-collapse text-xs bg-white text-slate-900"></table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="accessAssignHost"></div>
+
+  <script>
+    const initialYears = () => [
+      { year: '২০২২', classified: 500, cash: 500, other: 500 },
+      { year: '২০২৩', classified: 620, cash: 620, other: 620 },
+      { year: '২০২৪', classified: 740, cash: 740, other: 740 },
+    ];
+
+    const state = {
+      mode: 'auto',
+      caseASubView: 'excel',
+      bbMode: 'KEYED_MATRIX',
+      bbInjected: true,
+      showSecondGroup: true,
+      years: initialYears(),
+      selectedCell: 'A6:A9',
+      selectedRule: 'Auto Vertical Merge across sub-rows ← Branch ("রূপসী শাখা")',
+      docTitle: 'বাংলাদেশ ব্যাংক কর্তৃক পরিচালিত বিশেষ পরিদর্শন প্রতিবেদনের পরিপালন প্রতিবেদন',
+      docMeta: 'সূত্র : DBI-1/B-2/2026/1429 · নির্ধারিত সময় : 2026-06-30',
+    };
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function setToast(msg) {
+      document.getElementById('toastText').textContent = msg;
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('view-auto').classList.toggle('hidden', m !== 'auto');
+      document.getElementById('view-bbmap').classList.toggle('hidden', m !== 'bbmap');
+      document.getElementById('view-access').classList.toggle('hidden', m !== 'access');
+      document.getElementById('view-branch').classList.toggle('hidden', m !== 'branch');
+      ['auto', 'bbmap', 'access', 'branch'].forEach(k => {
+        document.getElementById('tabBtn-' + k).className = k === m
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-emerald-600 bg-emerald-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+      });
+      if (m === 'auto') renderAllCaseA();
+      if (m === 'bbmap') renderBbSheet();
+      if (m === 'access') renderAccessAll();
+      if (m === 'branch') renderBranchEntry();
+    }
+
+    function setCaseASubView(sv) {
+      state.caseASubView = sv;
+      document.getElementById('caseA-excel').classList.toggle('hidden', sv !== 'excel');
+      document.getElementById('caseA-html').classList.toggle('hidden', sv !== 'html');
+      ['excel', 'html'].forEach(k => {
+        document.getElementById('subViewBtn-' + k).className = k === sv
+          ? 'px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 text-white shadow-sm whitespace-nowrap'
+          : 'px-3 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap';
+      });
+    }
+
+    function addYearRow() {
+      const nextMap = { 3: '২০২৫', 4: '২০২৬', 5: '২০২৭' };
+      if (state.years.length >= 6) {
+        setToast('Demo limit reached (6 year sub-rows)');
+        return;
+      }
+      const yr = nextMap[state.years.length] || ('Year ' + (state.years.length + 1));
+      const seed = { year: yr, classified: 820, cash: 410, other: 205 };
+      state.years.push(Object.assign({}, seed));
+      accessState.rows.forEach(r => r.years.push(Object.assign({}, seed)));
+      renderAllCaseA();
+      setToast('Added "' + yr + '" — Excel vertical merges updated automatically');
+    }
+
+    function toggleSecondGroup() {
+      state.showSecondGroup = !state.showSecondGroup;
+      renderAllCaseA();
+      setToast(state.showSecondGroup ? 'Showing 2nd group section banner' : 'Hidden 2nd group section banner');
+    }
+
+    function resetDemo() {
+      state.years = initialYears();
+      state.docTitle = 'বাংলাদেশ ব্যাংক কর্তৃক পরিচালিত বিশেষ পরিদর্শন প্রতিবেদনের পরিপালন প্রতিবেদন';
+      state.docMeta = 'সূত্র : DBI-1/B-2/2026/1429 · নির্ধারিত সময় : 2026-06-30';
+      accessState.rows = accessRowsSeed();
+      accessState.acl = accessAclDefault();
+      accessState.formRowId = null;
+      branchState.rowIds = ['r1'];
+      branchState.rowId = 'r1';
+      branchState.handoffRowId = 'r1';
+      branchState.userId = 'rakib';
+      branchState.fields = ['classified', 'cash', 'other', 'total', 'rate'];
+      state.showSecondGroup = true;
+      document.getElementById('optSuperHeader').checked = true;
+      document.getElementById('optRowGroups').checked = true;
+      document.getElementById('superHeaderInput').value = 'ব্যবস্থাপনা ও শাখা কর্তৃপক্ষের পরিপালন';
+      document.querySelector('input[name="subMode"][value="EXCEL_AUTO"]').checked = true;
+      renderAllCaseA();
+      setToast('Reset to original complex E2E_BB_5COL sample');
+    }
+
+    function inspectXl(cell, rule) {
+      state.selectedCell = cell;
+      state.selectedRule = rule;
+      document.getElementById('xlInspectorCell').textContent = cell;
+      document.getElementById('xlInspectorRule').textContent = rule;
+    }
+
+    // Case A, Case C and Case D read and write the SAME rows (accessState.rows),
+    // so anything typed in this grid is already inside the branch form.
+    function getSections() {
+      const groups = [];
+      for (const r of accessState.rows) {
+        let g = groups.find(x => x.section === r.section);
+        if (!g) { g = { section: r.section, items: [] }; groups.push(g); }
+        g.items.push(r);
+      }
+      return state.showSecondGroup ? groups : groups.slice(0, 1);
+    }
+
+    function caseAItem(itemId) {
+      return accessState.rows.find(r => r.id === itemId) || null;
+    }
+
+    function caseAEditDoc(el) {
+      if (el.dataset.caDoc === 'title') state.docTitle = el.value;
+      else state.docMeta = el.value;
+    }
+
+    function caseAEditText(el) {
+      const item = caseAItem(el.dataset.caItem);
+      if (!item) return;
+      const f = el.dataset.caField;
+      item[f] = f === 'totalRecovered' ? Number(el.value || 0) : el.value;
+    }
+
+    function caseARenameYear(el) {
+      const oldYear = el.dataset.caOld;
+      const next = (el.value || '').trim();
+      if (!next || next === oldYear) { el.value = oldYear; return; }
+      accessState.rows.forEach(r => r.years.forEach(y => { if (y.year === oldYear) y.year = next; }));
+      state.years.forEach(y => { if (y.year === oldYear) y.year = next; });
+      renderAllCaseA();
+      setToast('বছর “' + oldYear + '” → “' + next + '” — সব সারিতে বদলে গেছে');
+    }
+
+    function caseARenameSection(el) {
+      const oldSection = el.dataset.caSection;
+      const next = (el.value || '').trim();
+      if (!next || next === oldSection) { el.value = oldSection; return; }
+      accessState.rows.forEach(r => { if (r.section === oldSection) r.section = next; });
+      renderAllCaseA();
+      setToast('সেকশন “' + next + '” নামে বদলে গেছে');
+    }
+
+    function caseAEditYear(el) {
+      const item = caseAItem(el.dataset.caItem);
+      if (!item) return;
+      const y = item.years.find(v => v.year === el.dataset.caYear);
+      if (!y) return;
+      y[el.dataset.caField] = Number(el.value || 0);
+      const t = Number(y.cash || 0) + Number(y.other || 0);
+      const rate = Number(y.classified) ? ((t / Number(y.classified)) * 100).toFixed(1) + '%' : '—';
+      const totalEl = document.querySelector('[data-ca-total="' + el.dataset.caCell + '"]');
+      const rateEl = document.querySelector('[data-ca-rate="' + el.dataset.caCell + '"]');
+      if (totalEl) totalEl.textContent = fmt(t);
+      if (rateEl) rateEl.textContent = rate;
+    }
+
+    // ------------------------- Case A -> Case D handoff -------------------
+    function shortLabel(key) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      const l = col ? col.label : key;
+      return l.split(' (')[0];
+    }
+
+    function renderHandoff() {
+      const rowSel = document.getElementById('handoffRow');
+      const userSel = document.getElementById('handoffUser');
+      const fieldWrap = document.getElementById('handoffFields');
+      if (!rowSel || !userSel || !fieldWrap) return;
+      rowSel.innerHTML = accessState.rows.map(r =>
+        `<option value="${r.id}" ${r.id === branchState.handoffRowId ? 'selected' : ''}>${esc(r.branch)} · ${esc(r.para)}</option>`).join('');
+      userSel.innerHTML = ACCESS_USERS.map(u =>
+        `<option value="${u.id}" ${u.id === branchState.userId ? 'selected' : ''}>${esc(u.name)} — ${esc(u.role)}</option>`).join('');
+      const keys = ACCESS_COLS.filter(c => c.key !== 'branch' && c.key !== 'para');
+      fieldWrap.innerHTML = `<span class="font-medium">Columns this person fills:</span>` + keys.map(c => {
+        const tag = c.computed ? 'auto' : c.checkbox ? 'checkbox' : c.yearly ? 'per year' : c.numeric ? 'number' : 'text';
+        return `<label class="inline-flex items-center gap-1"><input type="checkbox" data-handoff="${c.key}" ${branchState.fields.indexOf(c.key) >= 0 ? 'checked' : ''} class="accent-emerald-600" />${esc(shortLabel(c.key))} <span class="text-emerald-800/60">(${tag})</span></label>`;
+      }).join('');
+    }
+
+    function pickHandoffRow(id) {
+      branchState.handoffRowId = id;
+      renderHandoff();
+      const row = accessState.rows.find(r => r.id === id);
+      if (row) setToast(row.branch + ' · ' + row.para + ' বাছা হয়েছে — উপরের বারে ব্যক্তি বেছে নিন');
+    }
+
+    function sendToCaseD() {
+      const rowSel = document.getElementById('handoffRow');
+      const userSel = document.getElementById('handoffUser');
+      const fields = Array.from(document.querySelectorAll('#handoffFields input[data-handoff]:checked')).map(i => i.dataset.handoff);
+      const row = accessState.rows.find(r => r.id === rowSel.value);
+      const userId = userSel.value;
+      if (!row) { setToast('কোনো সারি নেই'); return; }
+      if (!fields.length) { setToast('অন্তত একটি কলাম বেছে নিন'); return; }
+      const acl = accessState.acl[userId];
+      acl.scope = 'SELECTED';
+      acl.rows = [row.id];
+      ACCESS_COLS.forEach(c => { acl.cols[c.key] = 'HIDE'; });
+      acl.cols.branch = 'VIEW';
+      acl.cols.para = 'VIEW';
+      fields.forEach(k => { acl.cols[k] = 'EDIT'; });
+      branchState.userId = userId;
+      branchState.rowIds = [row.id];
+      branchState.rowId = row.id;
+      branchState.handoffRowId = row.id;
+      branchState.fields = fields;
+      renderAccessAll();
+      setMode('branch');
+      const u = ACCESS_USERS.find(x => x.id === userId);
+      setToast(row.branch + ' · ' + row.para + ' → ' + (u ? u.name : '') + ' · Case D-তে বসে গেছে');
+    }
+
+    function renderAllCaseA() {
+      const showSuper = document.getElementById('optSuperHeader').checked;
+      const superTitle = document.getElementById('superHeaderInput').value.trim() || 'ব্যবস্থাপনা ও শাখা কর্তৃপক্ষের পরিপালন';
+      const showGroups = document.getElementById('optRowGroups').checked;
+      const subMode = document.querySelector('input[name="subMode"]:checked').value;
+
+      renderCompiledExcel(showSuper, superTitle, showGroups, subMode);
+      renderCleanHtml(showSuper, superTitle, showGroups, subMode);
+    }
+
+    function renderCompiledExcel(showSuper, superTitle, showGroups, subMode) {
+      const isExpand = subMode === 'EXCEL_AUTO';
+      const colLetters = isExpand
+        ? ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M']
+        : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+      const totalCols = colLetters.length;
+
+      let rowNum = 1;
+      let mergeCount = 0;
+      let html = `<thead>
+        <tr class="bg-slate-100 font-mono text-slate-600">
+          <th class="p-1.5 border border-slate-300 w-10 text-center"></th>
+          ${colLetters.map(c => `<th class="p-1.5 border border-slate-300 text-center">${c}</th>`).join('')}
+        </tr>
+      </thead><tbody>`;
+
+      // Row 1 & 2: White Title & Metadata Banners
+      mergeCount += 2;
+      html += `<tr class="bg-white">
+        <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${rowNum++}</td>
+        <td colspan="${totalCols}" class="p-0.5 border border-slate-300">
+          <input type="text" data-ca-doc="title" value="${esc(state.docTitle)}" oninput="caseAEditDoc(this)"
+            title="Merged A1:${colLetters[totalCols - 1]}1 — শিরোনাম, টাইপ করুন" class="ca-cell txt text-center font-bold" />
+        </td>
+      </tr>`;
+      html += `<tr class="bg-white">
+        <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${rowNum++}</td>
+        <td colspan="${totalCols}" class="p-0.5 border border-slate-300">
+          <input type="text" data-ca-doc="meta" value="${esc(state.docMeta)}" oninput="caseAEditDoc(this)"
+            title="Merged A2:${colLetters[totalCols - 1]}2 — সূত্র ও সময়" class="ca-cell txt text-center text-slate-600" />
+        </td>
+      </tr>`;
+
+      // Header Tiers
+      const spanRecoveryCols = isExpand ? 6 : 2;
+      const superEndLetter = isExpand ? 'K' : 'G';
+      const superSpan = 1 + spanRecoveryCols + 1;
+
+      if (showSuper) {
+        const topRow = rowNum++;
+        const subRow = rowNum++;
+        mergeCount += 5;
+        html += `<tr class="bg-slate-100 font-semibold text-center text-slate-900">
+          <td class="p-1.5 border border-slate-300 font-mono text-slate-500">${topRow}</td>
+          <td rowspan="2" onclick="inspectXl('A${topRow}:A${subRow}', 'Header RowSpan=2 ← Branch Column')" class="p-2 border border-slate-300 cursor-pointer hover:bg-slate-200">শাখা</td>
+          <td rowspan="2" onclick="inspectXl('B${topRow}:B${subRow}', 'Header RowSpan=2 ← Para Column')" class="p-2 border border-slate-300 cursor-pointer hover:bg-slate-200">পৃষ্ঠা / অনুচ্ছেদ</td>
+          <td rowspan="2" onclick="inspectXl('C${topRow}:C${subRow}', 'Header RowSpan=2 ← BB Irregularity')" class="p-2 border border-slate-300 cursor-pointer hover:bg-slate-200">অনিয়ম</td>
+          <td colspan="${superSpan}" data-rule="columnGroups Merged Header ← ${esc(superTitle)}" onclick="inspectXl('D${topRow}:${superEndLetter}${topRow}', this.dataset.rule)"
+            class="p-2 border-2 border-emerald-600 bg-emerald-50 text-emerald-900 cursor-pointer">${esc(superTitle)}</td>
+          <td rowspan="2" class="p-2 border border-slate-300">ব্যবস্থাপনার বক্তব্য</td>
+          <td rowspan="2" class="p-2 border border-slate-300">BB মন্তব্য</td>
+        </tr>
+        <tr class="bg-slate-100 font-semibold text-center text-slate-900">
+          <td class="p-1.5 border border-slate-300 font-mono text-slate-500">${subRow}</td>
+          <td class="p-1.5 border border-slate-300">গৃহীত পদক্ষেপ</td>
+          ${isExpand
+            ? `<td colspan="6" onclick="inspectXl('E${subRow}:J${subRow}', 'Sub-Table Header Span (6 Numeric Cols)')" class="p-1.5 border border-emerald-500 bg-emerald-50 text-emerald-800 cursor-pointer">শ্রেণীকৃত ঋণ আদায় (Unrolled Sub-Cols)</td>`
+            : `<td colspan="2" class="p-1.5 border border-slate-300">শ্রেণীকৃত ঋণ আদায় (Rollup)</td>`}
+          <td class="p-1.5 border border-slate-300">মোট আদায়</td>
+        </tr>`;
+      } else {
+        const hdrRow = rowNum++;
+        html += `<tr class="bg-slate-100 font-semibold text-center text-slate-900">
+          <td class="p-1.5 border border-slate-300 font-mono text-slate-500">${hdrRow}</td>
+          <td class="p-2 border border-slate-300">শাখা</td>
+          <td class="p-2 border border-slate-300">অনুচ্ছেদ</td>
+          <td class="p-2 border border-slate-300">অনিয়ম</td>
+          <td class="p-2 border border-slate-300">পদক্ষেপ</td>
+          <td colspan="${spanRecoveryCols}" class="p-2 border border-slate-300">শ্রেণীকৃত ঋণ আদায়</td>
+          <td class="p-2 border border-slate-300">মোট আদায়</td>
+          <td class="p-2 border border-slate-300">ব্যবস্থাপনা</td>
+          <td class="p-2 border border-slate-300">BB মন্তব্য</td>
+        </tr>`;
+      }
+
+      // Data Sections
+      const sections = getSections();
+      for (const sec of sections) {
+        if (showGroups) {
+          const gRow = rowNum++;
+          mergeCount++;
+          html += `<tr class="bg-emerald-50 font-bold">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${gRow}</td>
+            <td colspan="${totalCols}" class="p-0.5 border-2 border-emerald-600">
+              <input type="text" data-ca-section="${esc(sec.section)}" value="${esc(sec.section)}" onchange="caseARenameSection(this)"
+                title="Merge A${gRow}:${colLetters[totalCols - 1]}${gRow} — সেকশনের নাম" class="ca-cell txt font-bold text-emerald-900" />
+            </td>
+          </tr>`;
+        }
+
+        for (const item of sec.items) {
+          if (isExpand) {
+            const subRowsCount = 1 + item.years.length;
+            const startR = rowNum;
+            const endR = startR + subRowsCount - 1;
+            mergeCount += 7;
+
+            html += `<tr class="bg-white">
+              <td onclick="pickHandoffRow('${item.id}')" title="এই সারিটি Case D-তে assign করুন"
+                class="p-1.5 border border-slate-300 text-center font-mono cursor-pointer hover:bg-emerald-100 ${branchState.handoffRowId === item.id ? 'bg-emerald-100 text-emerald-700 font-bold' : 'bg-slate-50 text-slate-500'}">${rowNum++}</td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border-2 border-emerald-600 bg-white align-top">
+                <input type="text" data-ca-item="${item.id}" data-ca-field="branch" value="${esc(item.branch)}" oninput="caseAEditText(this)"
+                  title="Merge A${startR}:A${endR} · টাইপ করা যায়" class="ca-cell txt font-medium" />
+              </td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top">
+                <input type="text" data-ca-item="${item.id}" data-ca-field="para" value="${esc(item.para)}" oninput="caseAEditText(this)"
+                  title="Merge B${startR}:B${endR} · টাইপ করা যায়" class="ca-cell txt text-center" />
+              </td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top">
+                <textarea rows="4" data-ca-item="${item.id}" data-ca-field="irregularity" oninput="caseAEditText(this)"
+                  title="Merge C${startR}:C${endR} · টেক্সট" class="ca-cell long">${esc(item.irregularity)}</textarea>
+              </td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top">
+                <textarea rows="4" data-ca-item="${item.id}" data-ca-field="action" oninput="caseAEditText(this)"
+                  title="Merge D${startR}:D${endR} · টেক্সট" class="ca-cell long">${esc(item.action)}</textarea>
+              </td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-center">বছর</td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-right">শ্রেণীকৃত</td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-right">নগদ</td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-right">অন্যান্য</td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-right">মোট</td>
+              <td class="p-1.5 border border-slate-300 bg-slate-100 font-semibold text-right">হার %</td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top" title="Merge K${startR}:K${endR} · সংখ্যা (লক্ষ)">
+                <input type="number" step="1" data-ca-item="${item.id}" data-ca-field="totalRecovered" value="${esc(item.totalRecovered)}" oninput="caseAEditText(this)" class="ca-cell num" />
+              </td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top">
+                <textarea rows="4" data-ca-item="${item.id}" data-ca-field="mgmt" oninput="caseAEditText(this)"
+                  placeholder="মন্তব্য সংযোজন" class="ca-cell long">${esc(item.mgmt || '')}</textarea>
+              </td>
+              <td rowspan="${subRowsCount}" class="p-0.5 border border-slate-300 bg-white align-top">
+                <textarea rows="4" data-ca-item="${item.id}" data-ca-field="bb" oninput="caseAEditText(this)"
+                  placeholder="মন্তব্য সংযোজন" class="ca-cell long">${esc(item.bb || '')}</textarea>
+              </td>
+            </tr>`;
+
+            for (const yr of item.years) {
+              const rIdx = rowNum++;
+              const tot = yr.cash + yr.other;
+              const rate = ((tot / yr.classified) * 100).toFixed(1) + '%';
+              const cellId = item.id + '|' + yr.year;
+              html += `<tr class="bg-white">
+                <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${rIdx}</td>
+                <td class="p-0.5 border border-slate-300 align-middle">
+                  <input type="text" data-ca-old="${esc(yr.year)}" value="${esc(yr.year)}" onchange="caseARenameYear(this)"
+                    title="বছর — নাম বদলালে সব সারিতে বদলাবে" class="ca-cell txt text-center font-medium" />
+                </td>
+                ${['classified', 'cash', 'other'].map((k, i) => `<td class="p-0.5 border border-slate-300 align-middle">
+                  <input type="number" step="0.01" data-ca-cell="${cellId}" data-ca-item="${item.id}" data-ca-year="${esc(yr.year)}" data-ca-field="${k}"
+                    value="${esc(yr[k])}" oninput="caseAEditYear(this)" title="Cell ${'FGH'[i]}${rIdx} · সংখ্যা, টাইপ করুন" class="ca-cell num" />
+                </td>`).join('')}
+                <td class="p-1.5 border border-slate-300 text-right font-mono tabular-nums text-emerald-700 font-semibold" data-ca-total="${cellId}" title="Formula =G${rIdx}+H${rIdx}">${fmt(tot)}</td>
+                <td class="p-1.5 border border-slate-300 text-right font-mono tabular-nums text-emerald-700 font-semibold" data-ca-rate="${cellId}" title="Formula =I${rIdx}/F${rIdx}">${rate}</td>
+              </tr>`;
+            }
+          } else {
+            const rIdx = rowNum++;
+            const sumCls = item.years.reduce((a, y) => a + y.classified, 0);
+            const sumRec = item.years.reduce((a, y) => a + y.cash + y.other, 0);
+            html += `<tr class="bg-white">
+              <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${rIdx}</td>
+              <td class="p-0.5 border border-slate-300"><input type="text" data-ca-item="${item.id}" data-ca-field="branch" value="${esc(item.branch)}" oninput="caseAEditText(this)" class="ca-cell txt font-medium" /></td>
+              <td class="p-0.5 border border-slate-300"><input type="text" data-ca-item="${item.id}" data-ca-field="para" value="${esc(item.para)}" oninput="caseAEditText(this)" class="ca-cell txt text-center" /></td>
+              <td class="p-0.5 border border-slate-300"><textarea rows="2" data-ca-item="${item.id}" data-ca-field="irregularity" oninput="caseAEditText(this)" class="ca-cell long">${esc(item.irregularity)}</textarea></td>
+              <td class="p-0.5 border border-slate-300"><textarea rows="2" data-ca-item="${item.id}" data-ca-field="action" oninput="caseAEditText(this)" class="ca-cell long">${esc(item.action)}</textarea></td>
+              <td class="p-2 border border-slate-300 text-right font-mono tabular-nums">${fmt(sumCls)}</td>
+              <td class="p-2 border border-slate-300 text-right font-mono tabular-nums">${fmt(sumRec)}</td>
+              <td class="p-0.5 border border-slate-300"><input type="number" step="1" data-ca-item="${item.id}" data-ca-field="totalRecovered" value="${esc(item.totalRecovered)}" oninput="caseAEditText(this)" class="ca-cell num" /></td>
+              <td class="p-0.5 border border-slate-300"><textarea rows="2" data-ca-item="${item.id}" data-ca-field="mgmt" oninput="caseAEditText(this)" placeholder="মন্তব্য সংযোজন" class="ca-cell long">${esc(item.mgmt || '')}</textarea></td>
+              <td class="p-0.5 border border-slate-300"><textarea rows="2" data-ca-item="${item.id}" data-ca-field="bb" oninput="caseAEditText(this)" placeholder="মন্তব্য সংযোজন" class="ca-cell long">${esc(item.bb || '')}</textarea></td>
+            </tr>`;
+          }
+        }
+      }
+
+      // Signatory footer row
+      const sigRow = rowNum++;
+      mergeCount += 3;
+      html += `<tr class="bg-slate-100 font-semibold text-center text-slate-800">
+        <td class="p-1.5 border border-slate-300 font-mono text-slate-500">${sigRow}</td>
+        <td colspan="${Math.floor(totalCols / 3)}" class="p-2 border border-slate-300">Prepared By (Officer)</td>
+        <td colspan="${Math.floor(totalCols / 3)}" class="p-2 border border-slate-300">Verified By (Compliance Head)</td>
+        <td colspan="${totalCols - 2 * Math.floor(totalCols / 3)}" class="p-2 border border-slate-300">Approved By (MD)</td>
+      </tr>`;
+
+      html += '</tbody>';
+      document.getElementById('compiledExcelTable').innerHTML = html;
+      renderHandoff();
+      document.getElementById('mergeStatsText').textContent =
+        `Compiled ${rowNum - 1} Excel rows × ${totalCols} cols with ${mergeCount} automatic mergeCells() ranges (no manual Excel mapping needed).`;
+    }
+
+    function renderCleanHtml(showSuper, superTitle, showGroups, subMode) {
+      const isExpand = subMode === 'EXCEL_AUTO';
+      const sections = getSections();
+
+      let html = '<thead>';
+      if (showSuper) {
+        html += `<tr class="bg-neutral-100 text-center font-bold text-neutral-900">
+          <th rowspan="2" class="p-2 border border-neutral-800">শাখা</th>
+          <th rowspan="2" class="p-2 border border-neutral-800">অনুচ্ছেদ</th>
+          <th rowspan="2" class="p-2 border border-neutral-800">অনিয়ম</th>
+          <th colspan="3" class="p-2 border border-neutral-800">${esc(superTitle)}</th>
+          <th rowspan="2" class="p-2 border border-neutral-800">ব্যবস্থাপনা</th>
+          <th rowspan="2" class="p-2 border border-neutral-800">BB মন্তব্য</th>
+        </tr>
+        <tr class="bg-neutral-100 text-center font-bold text-neutral-900">
+          <th class="p-2 border border-neutral-800">গৃহীত পদক্ষেপ</th>
+          <th class="p-2 border border-neutral-800">শ্রেণীকৃত ঋণ আদায়</th>
+          <th class="p-2 border border-neutral-800">মোট আদায়</th>
+        </tr>`;
+      } else {
+        html += `<tr class="bg-neutral-100 text-center font-bold text-neutral-900">
+          <th class="p-2 border border-neutral-800">শাখা</th>
+          <th class="p-2 border border-neutral-800">অনুচ্ছেদ</th>
+          <th class="p-2 border border-neutral-800">অনিয়ম</th>
+          <th class="p-2 border border-neutral-800">পদক্ষেপ</th>
+          <th class="p-2 border border-neutral-800">শ্রেণীকৃত ঋণ আদায়</th>
+          <th class="p-2 border border-neutral-800">মোট আদায়</th>
+          <th class="p-2 border border-neutral-800">ব্যবস্থাপনা</th>
+          <th class="p-2 border border-neutral-800">BB মন্তব্য</th>
+        </tr>`;
+      }
+      html += '</thead><tbody>';
+
+      for (const sec of sections) {
+        if (showGroups) {
+          html += `<tr class="bg-neutral-100 font-bold text-neutral-900">
+            <td colspan="8" class="p-2 border border-neutral-800">${esc(sec.section)}</td>
+          </tr>`;
+        }
+        for (const item of sec.items) {
+          const subTableHtml = isExpand
+            ? `<table class="w-full border-collapse text-xs bg-white text-neutral-900">
+                <thead>
+                  <tr class="bg-neutral-50 font-semibold">
+                    <th class="p-1 border border-neutral-500 whitespace-nowrap">বছর</th>
+                    <th class="p-1 border border-neutral-500 text-right whitespace-nowrap">শ্রেণীকৃত</th>
+                    <th class="p-1 border border-neutral-500 text-right whitespace-nowrap">নগদ</th>
+                    <th class="p-1 border border-neutral-500 text-right whitespace-nowrap">অন্যান্য</th>
+                    <th class="p-1 border border-neutral-500 text-right whitespace-nowrap">মোট</th>
+                    <th class="p-1 border border-neutral-500 text-right whitespace-nowrap">হার %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${item.years.map(yr => {
+                    const t = yr.cash + yr.other;
+                    const rt = ((t / yr.classified) * 100).toFixed(1) + '%';
+                    return `<tr>
+                      <td class="p-1 border border-neutral-500 font-medium whitespace-nowrap">${esc(yr.year)}</td>
+                      <td class="p-1 border border-neutral-500 text-right tabular-nums whitespace-nowrap">${fmt(yr.classified)}</td>
+                      <td class="p-1 border border-neutral-500 text-right tabular-nums whitespace-nowrap">${fmt(yr.cash)}</td>
+                      <td class="p-1 border border-neutral-500 text-right tabular-nums whitespace-nowrap">${fmt(yr.other)}</td>
+                      <td class="p-1 border border-neutral-500 text-right tabular-nums whitespace-nowrap">${fmt(t)}</td>
+                      <td class="p-1 border border-neutral-500 text-right tabular-nums whitespace-nowrap">${rt}</td>
+                    </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>`
+            : `<span class="font-mono tabular-nums whitespace-nowrap">Total Rec: ${fmt(item.years.reduce((a, y) => a + y.cash + y.other, 0))}</span>`;
+
+          html += `<tr class="bg-white">
+            <td class="p-2 border border-neutral-800 font-medium align-top whitespace-nowrap">${esc(item.branch)}</td>
+            <td class="p-2 border border-neutral-800 text-center align-top whitespace-nowrap">${esc(item.para)}</td>
+            <td class="p-2 border border-neutral-800 align-top min-w-[180px]">${esc(item.irregularity)}</td>
+            <td class="p-2 border border-neutral-800 align-top min-w-[140px]">${esc(item.action)}</td>
+            <td class="p-1.5 border border-neutral-800 align-top min-w-[360px]">${subTableHtml}</td>
+            <td class="p-2 border border-neutral-800 text-right font-mono tabular-nums whitespace-nowrap align-top">${fmt(item.totalRecovered)} লক্ষ</td>
+            <td class="p-2 border border-neutral-800 text-neutral-600 align-top">মন্তব্য সংযোজন</td>
+            <td class="p-2 border border-neutral-800 text-neutral-600 align-top">মন্তব্য সংযোজন</td>
+          </tr>`;
+        }
+      }
+
+      html += '</tbody>';
+      document.getElementById('cleanHtmlTable').innerHTML = html;
+    }
+
+    function setBbMode(bm) {
+      state.bbMode = bm;
+      ['FIXED_CELL', 'INSERT_ROWS', 'KEYED_MATRIX', 'REPEAT_BLOCK'].forEach(k => {
+        const el = document.getElementById('bbModeBtn-' + k);
+        const title = el.querySelector('span:first-child');
+        if (k === bm) {
+          el.className = 'w-full text-left p-3 rounded-lg border-2 border-emerald-600 bg-emerald-50 space-y-1';
+          if (title) title.className = 'font-semibold text-emerald-800 block';
+        } else {
+          el.className = 'w-full text-left p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-1 hover:bg-slate-100';
+          if (title) title.className = 'font-semibold text-slate-900 block';
+        }
+      });
+      const copy = {
+        FIXED_CELL: ['Mode 1: FIXED_CELL — Metadata & Single KPIs', 'Writes into exact BB summary coordinates (`C4`, `D4`) while keeping BB headers/borders locked.'],
+        INSERT_ROWS: ['Mode 2: INSERT_ROWS — Contiguous Dynamic Table', 'Inserts N rows at `Row 10` and shifts BB signature/total footers downward automatically.'],
+        KEYED_MATRIX: ['Mode 3: KEYED_MATRIX — Injects Safely Around Merged Banners', 'Finds target rows by matching Col A label/code (`২০২২`, `২০২৪`) — never breaks on spacer/group rows.'],
+        REPEAT_BLOCK: ['Mode 4: REPEAT_BLOCK — Master-Detail Merged Skeleton Clone', 'Clones BB\'s `Row 8..10` multi-row merged block once per branch (`Ruposhi`, `Motijheel`) on export.'],
+      }[bm];
+      document.getElementById('bbCanvasTitle').textContent = copy[0];
+      document.getElementById('bbCanvasDesc').textContent = copy[1];
+      renderBbSheet();
+    }
+
+    function simulateBbInject() {
+      state.bbInjected = !state.bbInjected;
+      renderBbSheet();
+      setToast(state.bbInjected ? 'Simulated live injection into BB skeleton cells' : 'Showing empty BB skeleton before injection');
+    }
+
+    function renderBbSheet() {
+      const m = state.bbMode;
+      const on = state.bbInjected;
+      let html = `<thead>
+        <tr class="bg-slate-100 text-center text-slate-800">
+          <th class="p-1.5 border border-slate-300 w-10">#</th>
+          <th class="p-1.5 border border-slate-300">Col A (Key / Branch)</th>
+          <th class="p-1.5 border border-slate-300">Col B (Para / Code)</th>
+          <th class="p-1.5 border border-slate-300">Col C (Classified)</th>
+          <th class="p-1.5 border border-slate-300">Col D (Cash Recovery)</th>
+          <th class="p-1.5 border border-slate-300">Col E (BB Locked Formula)</th>
+        </tr>
+      </thead><tbody>`;
+
+      if (m === 'FIXED_CELL') {
+        html += `
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">4</td>
+            <td class="p-2 border border-slate-300 font-sans">BB Statement Due Date:</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">${on ? '2026-06-30' : '← {{dueDate}}'}</td>
+            <td class="p-2 border border-slate-300 font-sans">Reference No:</td>
+            <td colspan="2" class="p-2 border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">${on ? 'DBI-1/B-2/2026/1429' : '← {{referenceNumber}}'}</td>
+          </tr>`;
+      } else if (m === 'INSERT_ROWS') {
+        html += `
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">10</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">${on ? 'Ruposhi Branch' : '← Unit.Name'}</td>
+            <td class="p-2 border border-slate-300">${on ? '26(a)' : '← Para'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '1,860.00' : '← SUM(Cls)'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '1,860.00' : '← SUM(Cash)'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D10/C10 (Locked)</td>
+          </tr>
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">11</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-semibold">${on ? 'Motijheel Branch' : 'Inserted Row +1'}</td>
+            <td class="p-2 border border-slate-300">${on ? '26(a)' : '...'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '1,860.00' : '...'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '1,860.00' : '...'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D11/C11 (Auto-copied)</td>
+          </tr>
+          <tr class="bg-slate-100 font-semibold">
+            <td class="p-1.5 border border-slate-300 text-center text-slate-500">12</td>
+            <td colspan="4" class="p-2 border border-slate-300 font-sans">BB Original Footer / Grand Total Row (Automatically shifted from Row 11 → Row 12)</td>
+            <td class="p-2 border border-slate-300 text-slate-600">=SUM(D10:D11)</td>
+          </tr>`;
+      } else if (m === 'KEYED_MATRIX') {
+        html += `
+          <tr class="bg-slate-100 font-bold">
+            <td class="p-1.5 border border-slate-300 text-center text-slate-500">7</td>
+            <td colspan="5" class="p-2 border border-slate-300 font-sans text-slate-800">Section A: Large Loan Recovery (BB Merged Banner — Untouched!)</td>
+          </tr>
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">8</td>
+            <td class="p-2 border border-slate-300 font-semibold">KEY = "২০২২"</td>
+            <td class="p-2 border border-slate-300">Year Row</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-right text-emerald-800 font-semibold">${on ? '500.00' : '← Keyed(2022).Cls'}</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-right text-emerald-800 font-semibold">${on ? '500.00' : '← Keyed(2022).Cash'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D8/C8 (Preserved)</td>
+          </tr>
+          <tr class="bg-slate-100 font-bold">
+            <td class="p-1.5 border border-slate-300 text-center text-slate-500">9</td>
+            <td colspan="5" class="p-2 border border-slate-300 font-sans text-slate-700">Sub-Header / Blank Spacer Row inside BB Workbook (Skipped Safely!)</td>
+          </tr>
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">10</td>
+            <td class="p-2 border border-slate-300 font-semibold">KEY = "২০২৪"</td>
+            <td class="p-2 border border-slate-300">Year Row</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-right text-emerald-800 font-semibold">${on ? '740.00' : '← Keyed(2024).Cls'}</td>
+            <td class="p-2 border-2 border-emerald-600 bg-emerald-50 text-right text-emerald-800 font-semibold">${on ? '740.00' : '← Keyed(2024).Cash'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D10/C10 (Preserved)</td>
+          </tr>`;
+      } else {
+        html += `
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">8</td>
+            <td rowspan="3" class="p-2 border-2 border-emerald-600 bg-emerald-50 font-sans font-semibold text-emerald-900 align-top">
+              Block #1 (Cloned)<br/>${on ? 'রূপসী শাখা' : '{{Unit.Name}}'}
+            </td>
+            <td rowspan="3" class="p-2 border border-slate-300 align-top">${on ? '26(a)' : '{{Para}}'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '২০২২: 500.00' : 'Sub-row 1'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '500.00' : '← Cash'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D8/C8</td>
+          </tr>
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">9</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '২০২৩: 620.00' : 'Sub-row 2'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '620.00' : '← Cash'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D9/C9</td>
+          </tr>
+          <tr class="bg-white">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">10</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '২০২৪: 740.00' : 'Sub-row 3'}</td>
+            <td class="p-2 border border-slate-300 text-right">${on ? '740.00' : '← Cash'}</td>
+            <td class="p-2 border border-slate-300 text-slate-500">=D10/C10</td>
+          </tr>
+          <tr class="bg-emerald-50">
+            <td class="p-1.5 border border-slate-300 bg-slate-50 text-center text-slate-500">11</td>
+            <td colspan="5" class="p-2 border-2 border-dashed border-emerald-600 font-sans text-emerald-800 font-medium">
+              Block #2 Cloned Automatically for মতিঝিল শাখা (Rows 11..13) with identical merged shape &amp; formulas...
+            </td>
+          </tr>`;
+      }
+
+      html += '</tbody>';
+      document.getElementById('bbSheetTable').innerHTML = html;
+    }
+
+    // =====================================================================
+    // CASE C · ROW / COLUMN ACCESS CONTROL + PER-USER FIELD FORM
+    // The user tab re-renders THE SAME main report grid as Case A, only
+    // filtered: rows outside scope disappear, hidden columns disappear,
+    // read-only columns are locked. The form writes into that table live.
+    // =====================================================================
+    const ACCESS_COLS = [
+      { key: 'branch', label: 'শাখা (Branch)' },
+      { key: 'para', label: 'পৃষ্ঠা / অনুচ্ছেদ (Para)' },
+      { key: 'irregularity', label: 'অনিয়ম (Irregularity)', long: true },
+      { key: 'action', label: 'গৃহীত পদক্ষেপ (Action)', long: true },
+      { key: 'classified', label: 'শ্রেণীকৃত ঋণ (per year)', yearly: true, numeric: true },
+      { key: 'cash', label: 'নগদ আদায় (per year)', yearly: true, numeric: true },
+      { key: 'other', label: 'অন্যান্য আদায় (per year)', yearly: true, numeric: true },
+      { key: 'total', label: 'মোট আদায় (per year)', yearly: true, numeric: true, computed: true },
+      { key: 'rate', label: 'আদায় হার (per year)', yearly: true, numeric: true, computed: true },
+      { key: 'totalRecovered', label: 'মোট আদায় (row total)', numeric: true },
+      { key: 'mgmt', label: 'ব্যবস্থাপনার বক্তব্য (Management)', long: true },
+      { key: 'bb', label: 'BB মন্তব্য (BB Remark)', long: true },
+      { key: 'verified', label: 'যাচাই সম্পন্ন (Verified)', checkbox: true },
+    ];
+
+    const ACCESS_USERS = [
+      { id: 'rakib', name: 'Rakib Hasan', role: 'Branch Officer · রূপসী শাখা', initials: 'RH', branch: 'রূপসী শাখা' },
+      { id: 'mahmud', name: 'Mahmud Karim', role: 'Data Entry · মতিঝিল শাখা', initials: 'MK', branch: 'মতিঝিল শাখা' },
+      { id: 'nusrat', name: 'Nusrat Jahan', role: 'Compliance Officer · Head Office', initials: 'NJ', branch: null },
+      { id: 'auditor', name: 'Fahim Ahmed', role: 'External Auditor · read-only', initials: 'FA', branch: null },
+    ];
+
+    const ACCESS_SECTION_A = 'বৃহৎ ঋণ হিসাব পর্যালোচনা সমূহ';
+    const ACCESS_SECTION_B = 'ঋণ বিতরণ/প্রতিশ্রুতি সংক্রান্ত তথ্য ও মন্তব্য';
+
+    const ACCESS_PRESETS = {
+      branch: {
+        scope: 'OWN', canAddRows: true,
+        cols: { branch: 'VIEW', para: 'VIEW', irregularity: 'VIEW', action: 'EDIT', classified: 'EDIT', cash: 'EDIT', other: 'EDIT', total: 'VIEW', rate: 'VIEW', totalRecovered: 'VIEW', mgmt: 'EDIT', bb: 'HIDE', verified: 'EDIT' },
+      },
+      compliance: {
+        scope: 'ALL', canAddRows: false,
+        cols: { branch: 'VIEW', para: 'VIEW', irregularity: 'VIEW', action: 'VIEW', classified: 'VIEW', cash: 'VIEW', other: 'VIEW', total: 'VIEW', rate: 'VIEW', totalRecovered: 'VIEW', mgmt: 'EDIT', bb: 'EDIT', verified: 'EDIT' },
+      },
+      entry: {
+        scope: 'OWN', canAddRows: false,
+        cols: { branch: 'VIEW', para: 'VIEW', irregularity: 'VIEW', action: 'EDIT', classified: 'EDIT', cash: 'EDIT', other: 'EDIT', total: 'HIDE', rate: 'HIDE', totalRecovered: 'HIDE', mgmt: 'HIDE', bb: 'HIDE', verified: 'HIDE' },
+      },
+      auditor: {
+        scope: 'ALL', canAddRows: false,
+        cols: { branch: 'VIEW', para: 'VIEW', irregularity: 'VIEW', action: 'VIEW', classified: 'VIEW', cash: 'VIEW', other: 'VIEW', total: 'VIEW', rate: 'VIEW', totalRecovered: 'VIEW', mgmt: 'HIDE', bb: 'HIDE', verified: 'VIEW' },
+      },
+    };
+
+    function accessAclDefault() {
+      const colsOf = k => Object.assign({}, ACCESS_PRESETS[k].cols);
+      return {
+        rakib: { scope: 'OWN', rows: [], canAddRows: true, cols: colsOf('branch') },
+        mahmud: { scope: 'OWN', rows: [], canAddRows: false, cols: colsOf('entry') },
+        nusrat: { scope: 'ALL', rows: [], canAddRows: false, cols: colsOf('compliance') },
+        auditor: { scope: 'ALL', rows: [], canAddRows: false, cols: colsOf('auditor') },
+      };
+    }
+
+    function accessYearsSeed() {
+      return [
+        { year: '২০২২', classified: 500, cash: 500, other: 500 },
+        { year: '২০২৩', classified: 620, cash: 620, other: 620 },
+        { year: '২০২৪', classified: 740, cash: 740, other: 740 },
+      ];
+    }
+
+    function accessRowsSeed() {
+      const years = () => accessYearsSeed();
+      return [
+        { id: 'r1', section: ACCESS_SECTION_A, branch: 'রূপসী শাখা', para: '২৬(ক)', irregularity: '৫টি শাখার শ্রেণীকৃত ঋণের পরিমাণ BB-এর হিসাবের চেয়ে ৩৫২.২৫ কোটি টাকা বেশি।', action: 'শাখা কর্তৃক গৃহীত পদক্ষেপের নমুনা বর্ণনা।', years: years(), totalRecovered: 1250000, mgmt: '', bb: '', verified: false },
+        { id: 'r2', section: ACCESS_SECTION_A, branch: 'মতিঝিল শাখা', para: '২৬(ক)', irregularity: 'শ্রেণীকৃত ঋণের বিপরীতে নগদ আদায়ের হার প্রত্যাশার চেয়ে কম।', action: 'শাখা কর্তৃক গৃহীত পদক্ষেপের নমুনা বর্ণনা।', years: years(), totalRecovered: 1250000, mgmt: '', bb: '', verified: false },
+        { id: 'r3', section: ACCESS_SECTION_B, branch: 'রূপসী শাখা', para: '১০(খ)', irregularity: 'রূপসী শাখার পুনঃতফসিলি ঋণ অবশিষ্ট পাওনার বিপরীতে নগদ আদায়।', action: 'শাখা কর্তৃক গৃহীত পদক্ষেপের নমুনা বর্ণনা।', years: years(), totalRecovered: 1250000, mgmt: '', bb: '', verified: false },
+        { id: 'r4', section: ACCESS_SECTION_B, branch: 'মতিঝিল শাখা', para: '১০(খ)', irregularity: 'পুনঃতফসিলকৃত ঋণের কিস্তি আদায় সময়মতো হয়নি।', action: 'শাখা কর্তৃক গৃহীত পদক্ষেপের নমুনা বর্ণনা।', years: years(), totalRecovered: 1250000, mgmt: '', bb: '', verified: false },
+      ];
+    }
+
+    const accessState = {
+      subView: 'admin',
+      activeUserId: 'rakib',
+      formRowId: null,
+      assign: null,
+      newRowSeq: 0,
+      newColSeq: 0,
+      rows: accessRowsSeed(),
+      acl: accessAclDefault(),
+    };
+
+    function accessUser() {
+      return ACCESS_USERS.find(u => u.id === accessState.activeUserId) || ACCESS_USERS[0];
+    }
+
+    function accessAcl() {
+      return accessState.acl[accessState.activeUserId];
+    }
+
+    function colPerm(userId, key) {
+      const acl = accessState.acl[userId];
+      return (acl && acl.cols[key]) ? acl.cols[key] : 'HIDE';
+    }
+
+    function accessAllowedRows(userId) {
+      const acl = accessState.acl[userId];
+      const user = ACCESS_USERS.find(u => u.id === userId);
+      if (!acl || !user) return [];
+      if (acl.scope === 'ALL') return accessState.rows;
+      if (acl.scope === 'OWN') return accessState.rows.filter(r => !!user.branch && r.branch === user.branch);
+      return accessState.rows.filter(r => acl.rows.indexOf(r.id) >= 0);
+    }
+
+    function accessColLabel(key) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      return col ? col.label : key;
+    }
+
+    function accessYearValue(y, key) {
+      const t = Number(y.cash || 0) + Number(y.other || 0);
+      if (key === 'total') return fmt(t);
+      if (key === 'rate') return Number(y.classified) ? ((t / Number(y.classified)) * 100).toFixed(1) + '%' : '—';
+      return fmt(y[key]);
+    }
+
+    function accessText(row, key) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      if (col && col.checkbox) return row[key] ? '✓ হ্যাঁ' : '—';
+      if (key === 'totalRecovered') {
+        return Number(row.totalRecovered) ? fmt(row.totalRecovered) + ' লক্ষ' : '—';
+      }
+      if (key === 'classified' || key === 'cash' || key === 'other' || key === 'total' || key === 'rate') {
+        return row.years.map(y => y.year + ': ' + accessYearValue(y, key)).join(' · ');
+      }
+      const v = String(row[key] == null ? '' : row[key]).trim();
+      return v || '—';
+    }
+
+    function setAccessSubView(sv) {
+      accessState.subView = sv;
+      document.getElementById('access-admin').classList.toggle('hidden', sv !== 'admin');
+      document.getElementById('access-user').classList.toggle('hidden', sv !== 'user');
+      ['accessadmin', 'accessuser'].forEach(k => {
+        document.getElementById('subViewBtn-' + k).className = k === 'access' + sv
+          ? 'px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-600 text-white shadow-sm whitespace-nowrap'
+          : 'px-3 py-1.5 rounded-md text-xs font-medium text-slate-700 hover:text-slate-900 whitespace-nowrap';
+      });
+      if (sv === 'user') renderAccessUser();
+    }
+
+    function renderAccessAll() {
+      renderAccessAdmin();
+      renderAccessUser();
+    }
+
+    function selectAccessUser(id) {
+      accessState.activeUserId = id;
+      accessState.formRowId = null;
+      renderAccessAll();
+      setToast('Previewing access as ' + accessUser().name);
+    }
+
+    function setAccessScope(val) {
+      accessAcl().scope = val;
+      accessState.formRowId = null;
+      renderAccessAll();
+      setToast('Row scope → ' + (val === 'ALL' ? 'all report rows' : val === 'OWN' ? 'own branch only' : 'hand-picked rows'));
+    }
+
+    function toggleAccessRow(rowId, checked) {
+      const acl = accessAcl();
+      const idx = acl.rows.indexOf(rowId);
+      if (checked && idx < 0) acl.rows.push(rowId);
+      if (!checked && idx >= 0) acl.rows.splice(idx, 1);
+      accessState.formRowId = null;
+      renderAccessAll();
+    }
+
+    function toggleAccessAddRow(checked) {
+      accessAcl().canAddRows = !!checked;
+      renderAccessAll();
+      setToast(checked ? 'This person may add rows' : 'This person may not add rows');
+    }
+
+    function setColPerm(key, val) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      if (col && col.computed && val === 'EDIT') return;
+      accessAcl().cols[key] = val;
+      renderAccessAll();
+      setToast(accessColLabel(key) + ' → ' + (val === 'HIDE' ? 'hidden' : val === 'VIEW' ? 'view only' : 'editable'));
+    }
+
+    function applyAccessPreset(kind) {
+      const p = ACCESS_PRESETS[kind];
+      if (!p) return;
+      const acl = accessAcl();
+      acl.scope = p.scope;
+      acl.canAddRows = p.canAddRows;
+      acl.cols = Object.assign({}, p.cols);
+      accessState.formRowId = null;
+      renderAccessAll();
+      setToast('Preset applied to ' + accessUser().name);
+    }
+
+    const ACCESS_PERM_LABEL = { HIDE: 'Hidden', VIEW: 'View (read-only)', EDIT: 'Edit (writable)' };
+
+    function accessChip(u) {
+      const active = u.id === accessState.activeUserId;
+      return `<span title="${esc(u.name)} · ${esc(u.role)}" class="h-6 min-w-6 px-1 rounded-full flex items-center justify-center text-[10px] font-semibold ${active ? 'bg-emerald-600 text-white ring-2 ring-emerald-300' : 'bg-slate-200 text-slate-700'}">${esc(u.initials)}</span>`;
+    }
+
+    function accessPersonRow(u, checked, handler) {
+      return `<label class="flex items-start gap-2 p-2 rounded-lg border ${checked ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white hover:bg-slate-50'} cursor-pointer">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="${handler}" class="mt-0.5 accent-emerald-600 shrink-0" />
+        <span class="h-6 w-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px] font-semibold shrink-0">${esc(u.initials)}</span>
+        <span class="min-w-0">
+          <span class="block text-slate-900 font-semibold truncate">${esc(u.name)}</span>
+          <span class="block text-[11px] text-slate-600 truncate">${esc(u.role)}</span>
+        </span>
+      </label>`;
+    }
+
+    function openAssignModal(kind, key, perm) {
+      accessState.assign = { kind: kind, key: key, perm: perm || null };
+      renderAssignModal();
+    }
+
+    function closeAssignModal() {
+      accessState.assign = null;
+      document.getElementById('accessAssignHost').innerHTML = '';
+    }
+
+    function renderAssignModal() {
+      const a = accessState.assign;
+      const host = document.getElementById('accessAssignHost');
+      if (!a) { host.innerHTML = ''; return; }
+      let title = '';
+      let subtitle = '';
+      let options = '';
+
+      if (a.kind === 'col') {
+        const col = ACCESS_COLS.find(c => c.key === a.key);
+        if (!col) { closeAssignModal(); return; }
+        title = '“' + col.label + '” → ' + ACCESS_PERM_LABEL[a.perm];
+        subtitle = 'Tick a person to give them <b>' + ACCESS_PERM_LABEL[a.perm] + '</b> on this column. ' +
+          (a.perm === 'HIDE' ? 'Hidden columns are removed from their table, form and export — no masked placeholder.' : 'Each person keeps one permission per column, so ticking here moves them out of the other two cells.');
+        options = ACCESS_USERS.map(u => accessPersonRow(
+          u,
+          colPerm(u.id, a.key) === a.perm,
+          `setColPermFor('${u.id}','${a.key}','${a.perm}', this.checked)`
+        )).join('');
+      } else {
+        const row = accessState.rows.find(r => r.id === a.key);
+        if (!row) { closeAssignModal(); return; }
+        title = row.branch + ' · ' + row.para;
+        subtitle = 'Tick a person to hand-pick this single row for them. Ticking also switches their scope to <b>Only rows I hand-pick</b>, so the row actually shows up for them.';
+        options = ACCESS_USERS.map(u => {
+          const acl = accessState.acl[u.id];
+          return accessPersonRow(
+            u,
+            !!acl && acl.rows.indexOf(row.id) >= 0,
+            `setRowAssign('${u.id}','${row.id}', this.checked)`
+          );
+        }).join('');
+      }
+
+      host.innerHTML = `<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40" onclick="if (event.target === this) closeAssignModal()">
+        <div class="w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Who gets this?</p>
+              <p class="text-sm font-semibold text-slate-900 mt-0.5 break-words">${esc(title)}</p>
+            </div>
+            <button type="button" onclick="closeAssignModal()" class="shrink-0 h-7 w-7 rounded-md border border-slate-300 text-slate-600 hover:bg-slate-100">✕</button>
+          </div>
+          <p class="text-[11px] text-slate-600">${subtitle}</p>
+          <div class="space-y-1">${options}</div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-slate-500">Changes apply instantly.</span>
+            <button type="button" onclick="closeAssignModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">Done</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function setColPermFor(userId, key, perm, checked) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      if (!col || accessState.acl[userId] === undefined) return;
+      if (col.computed && perm === 'EDIT') return;
+      accessState.acl[userId].cols[key] = checked ? perm : 'HIDE';
+      accessState.formRowId = null;
+      renderAccessAll();
+      renderAssignModal();
+      const target = ACCESS_USERS.find(u => u.id === userId);
+      setToast((target ? target.name : 'User') + ' · ' + accessColLabel(key) + ' → ' + ACCESS_PERM_LABEL[checked ? perm : 'HIDE']);
+    }
+
+    function setRowAssign(userId, rowId, checked) {
+      const acl = accessState.acl[userId];
+      if (!acl) return;
+      const idx = acl.rows.indexOf(rowId);
+      if (checked) {
+        if (idx < 0) acl.rows.push(rowId);
+        if (acl.scope !== 'SELECTED') acl.scope = 'SELECTED';
+      } else if (idx >= 0) {
+        acl.rows.splice(idx, 1);
+      }
+      accessState.formRowId = null;
+      renderAccessAll();
+      renderAssignModal();
+    }
+
+    function toggleAllAccessRows(checked) {
+      const acl = accessAcl();
+      acl.rows = checked ? accessState.rows.map(r => r.id) : [];
+      accessState.formRowId = null;
+      renderAccessAll();
+      setToast(checked ? 'All rows hand-picked for ' + accessUser().name : 'Row picks cleared for ' + accessUser().name);
+    }
+
+    function renderAccessAdmin() {
+      const user = accessUser();
+      const acl = accessAcl();
+
+      document.getElementById('accessUserPicker').innerHTML = ACCESS_USERS.map(u => {
+        const active = u.id === user.id;
+        const count = accessAllowedRows(u.id).length;
+        return `<button type="button" onclick="selectAccessUser('${u.id}')" class="w-full text-left flex items-center gap-2 p-2 rounded-lg border ${active ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}">
+          <span class="h-7 w-7 rounded-full ${active ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-700'} flex items-center justify-center text-[11px] font-semibold shrink-0">${esc(u.initials)}</span>
+          <span class="min-w-0 block">
+            <span class="block text-slate-900 font-semibold truncate">${esc(u.name)}</span>
+            <span class="block text-[11px] text-slate-600 truncate">${esc(u.role)} · ${count} row${count === 1 ? '' : 's'}</span>
+          </span>
+        </button>`;
+      }).join('');
+
+      const scopeRows = {
+        ALL: accessState.rows,
+        OWN: user.branch ? accessState.rows.filter(r => r.branch === user.branch) : [],
+        SELECTED: accessState.rows.filter(r => acl.rows.indexOf(r.id) >= 0),
+      };
+      const scopeLabel = {
+        ALL: 'All rows (whole report)',
+        OWN: user.branch ? 'Own branch only (' + esc(user.branch) + ')' : 'Own branch only (no branch assigned)',
+        SELECTED: 'Only rows I hand-pick',
+      };
+      const scopeDesc = {
+        ALL: 'every branch · whole report',
+        OWN: user.branch ? 'just the rows of ' + esc(user.branch) : 'this person has no branch — pick all rows or hand-pick instead',
+        SELECTED: 'you decide row by row in the list below',
+      };
+      let scopeHtml = ['ALL', 'OWN', 'SELECTED'].map(sc => {
+        const active = acl.scope === sc;
+        const count = scopeRows[sc].length;
+        const disabled = sc === 'OWN' && !user.branch;
+        return `<label class="flex items-start gap-2 p-2.5 rounded-lg border ${active ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'} ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}">
+          <input type="radio" name="accessScope" value="${sc}" ${active ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="setAccessScope('${sc}')" class="mt-0.5 accent-emerald-600" />
+          <span class="min-w-0 flex-1 space-y-0.5">
+            <span class="flex items-center justify-between gap-2">
+              <span class="text-slate-900 font-semibold">${scopeLabel[sc]}</span>
+              <span class="shrink-0 px-1.5 py-0.5 rounded ${active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'} text-[10px] font-semibold">${count} row${count === 1 ? '' : 's'}</span>
+            </span>
+            <span class="block text-[11px] text-slate-600">${scopeDesc[sc]}</span>
+          </span>
+        </label>`;
+      }).join('');
+
+      scopeHtml += `<div class="rounded-lg border border-slate-200 bg-white p-2 space-y-1">
+        <p class="text-[11px] font-semibold text-slate-800">Rows this scope unlocks right now <span class="text-slate-500 font-normal">(${scopeRows[acl.scope].length})</span></p>
+        <div class="flex flex-wrap gap-1">
+          ${scopeRows[acl.scope].length
+            ? scopeRows[acl.scope].map(r => `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] text-slate-700 whitespace-nowrap">${esc(r.branch)} · ${esc(r.para)}</span>`).join('')
+            : `<span class="text-[10px] text-amber-700 font-medium">none — this person currently sees no row at all</span>`}
+        </div>
+      </div>`;
+
+      if (acl.scope === 'SELECTED') {
+        scopeHtml += `<div class="rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <div class="flex items-center justify-between gap-2 px-2 py-1.5 bg-slate-100 border-b border-slate-200">
+            <span class="text-[11px] font-semibold text-slate-800">Pick rows · ${scopeRows.SELECTED.length}/${accessState.rows.length}</span>
+            <span class="flex gap-1">
+              <button type="button" onclick="toggleAllAccessRows(true)" class="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[10px] font-medium text-slate-700 hover:bg-emerald-50">All</button>
+              <button type="button" onclick="toggleAllAccessRows(false)" class="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[10px] font-medium text-slate-700 hover:bg-slate-100">None</button>
+            </span>
+          </div>
+          <div class="divide-y divide-slate-100 max-h-56 overflow-y-auto">
+            ${accessState.rows.map(r => {
+              const picked = acl.rows.indexOf(r.id) >= 0;
+              return `<div class="flex items-center gap-1.5 px-2 py-1">
+                <input type="checkbox" ${picked ? 'checked' : ''} onchange="toggleAccessRow('${r.id}', this.checked)" class="accent-emerald-600 shrink-0" />
+                <span class="min-w-0 flex-1 text-[11px] ${picked ? 'text-slate-900 font-medium' : 'text-slate-600'} truncate">${esc(r.branch)} · ${esc(r.para)}</span>
+                <button type="button" title="Assign this row to people" onclick="openAssignModal('row','${r.id}')" class="shrink-0 h-5 px-1.5 rounded border border-slate-300 bg-white text-[10px] text-slate-700 hover:bg-emerald-50 hover:border-emerald-500">who?</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+      document.getElementById('accessRowScope').innerHTML = scopeHtml;
+
+      document.getElementById('accessExtraRights').innerHTML = `<label class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+        <span class="text-slate-800">Allow adding new rows</span>
+        <input type="checkbox" ${acl.canAddRows ? 'checked' : ''} onchange="toggleAccessAddRow(this.checked)" class="accent-emerald-600" />
+      </label>`;
+
+      document.getElementById('accessMatrixWrap').innerHTML = `<div class="overflow-x-auto border border-slate-300 rounded-lg bg-white">
+        <table class="w-full border-collapse text-xs bg-white text-slate-900">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2 border border-slate-300 text-left">Column in the main report</th>
+              ${[['HIDE', 'Hidden'], ['VIEW', 'View'], ['EDIT', 'Edit']].map(p => `<th class="p-2 border border-slate-300">
+                <span class="block">${p[1]}</span>
+                <span class="block text-[10px] font-normal text-slate-500">click → assign people</span>
+              </th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${ACCESS_COLS.map(c => `<tr>
+              <td class="p-2 border border-slate-300">
+                <span class="block font-medium text-slate-900">${esc(c.label)}</span>
+                <span class="block text-[11px] text-slate-500">${c.key} · ${c.computed ? 'auto-computed' : c.checkbox ? 'checkbox' : c.numeric ? 'number' : 'text'}${c.yearly ? ' · per year row' : ''}${c.custom ? ' · your column' : ''}</span>
+              </td>
+              ${[['HIDE', 'Hidden'], ['VIEW', 'View'], ['EDIT', 'Edit']].map(p => {
+                const locked = c.computed && p[0] === 'EDIT';
+                const people = ACCESS_USERS.filter(u => colPerm(u.id, c.key) === p[0]);
+                return `<td class="p-1 border border-slate-300 align-middle">
+                  <button type="button" ${locked ? 'disabled' : ''} onclick="openAssignModal('col','${c.key}','${p[0]}')"
+                    class="w-full min-h-[32px] flex flex-wrap items-center justify-center gap-1 rounded-md border px-1 py-1 ${locked ? 'border-slate-200 bg-slate-50 cursor-not-allowed' : 'border-dashed border-slate-300 bg-white hover:border-emerald-500 hover:bg-emerald-50'}">
+                    ${locked
+                      ? `<span class="text-[10px] font-medium text-slate-400">auto-computed</span>`
+                      : (people.length ? people.map(u => accessChip(u)).join('') : `<span class="text-slate-400 text-[11px]">+ assign</span>`)}
+                  </button>
+                </td>`;
+              }).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-slate-600 mt-1.5">Click any cell → choose <b>who</b> holds that permission for that column. The chips are the people currently in it; the ringed chip is the person being edited on the left.</p>`;
+
+      const allowed = accessAllowedRows(user.id);
+      const visible = ACCESS_COLS.filter(c => colPerm(user.id, c.key) !== 'HIDE');
+      const editable = visible.filter(c => colPerm(user.id, c.key) === 'EDIT');
+      document.getElementById('accessSummary').innerHTML =
+        `<span class="font-semibold text-slate-900">${esc(user.name)}</span> sees <b>${allowed.length}</b> of ${accessState.rows.length} rows · <b>${visible.length}</b> of ${ACCESS_COLS.length} columns → ${editable.length} editable, ${visible.length - editable.length} read-only, ${ACCESS_COLS.length - visible.length} hidden.`;
+    }
+
+    function addAccessColumn() {
+      const nameEl = document.getElementById('newColName');
+      const typeEl = document.getElementById('newColType');
+      const label = (nameEl.value || '').trim();
+      if (!label) { setToast('Column name দিন'); return; }
+      accessState.newColSeq += 1;
+      const key = 'custom' + accessState.newColSeq;
+      const type = typeEl.value;
+      ACCESS_COLS.push({ key, label, custom: true, numeric: type === 'number', checkbox: type === 'checkbox' });
+      ACCESS_USERS.forEach(u => { if (accessState.acl[u.id]) accessState.acl[u.id].cols[key] = 'HIDE'; });
+      accessState.acl[accessState.activeUserId].cols[key] = 'EDIT';
+      accessState.rows.forEach(r => { r[key] = type === 'number' ? 0 : type === 'checkbox' ? false : ''; });
+      nameEl.value = '';
+      renderAccessAll();
+      setToast('Column “' + label + '” (' + type + ') added — editable for ' + accessUser().name);
+    }
+
+    function accessFieldHtml(row, col) {
+      const raw = row[col.key] == null ? '' : row[col.key];
+      if (col.checkbox) {
+        return `<label class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs">
+          <span class="text-slate-700 font-medium">${esc(col.label)}</span>
+          <input type="checkbox" data-row="${row.id}" data-field="${col.key}" oninput="editAccessField(this)" ${raw ? 'checked' : ''} class="h-4 w-4 accent-emerald-600" />
+        </label>`;
+      }
+      const cls = 'w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-600' + (col.numeric ? ' text-right font-mono tabular-nums' : '');
+      const attrs = `data-row="${row.id}" data-field="${col.key}" oninput="editAccessField(this)"`;
+      const field = col.long
+        ? `<textarea rows="2" ${attrs} class="${cls}">${esc(raw)}</textarea>`
+        : col.numeric
+          ? `<input type="number" step="0.01" ${attrs} value="${esc(raw)}" class="${cls}" />`
+          : `<input type="text" ${attrs} value="${esc(raw)}" class="${cls}" />`;
+      return `<label class="block space-y-1 text-xs"><span class="text-slate-700 font-medium">${esc(col.label)}</span>${field}</label>`;
+    }
+
+    function accessYearBlockHtml(row, keys) {
+      return `<div class="space-y-1.5">
+        <p class="text-[11px] font-semibold text-slate-800">Per-year amounts</p>
+        <p class="text-[11px] text-slate-600">These write into the merged year sub-rows of the main table.</p>
+        <div class="overflow-x-auto rounded-lg border border-slate-300">
+          <table class="w-full border-collapse text-[11px] bg-white text-slate-900">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5 border border-slate-300 text-left">বছর</th>
+                ${keys.map(k => `<th class="p-1.5 border border-slate-300 text-right">${esc(accessColLabel(k))}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${row.years.map(y => `<tr class="bg-white">
+                <td class="p-1.5 border border-slate-300 font-medium whitespace-nowrap">${esc(y.year)}</td>
+                ${keys.map(k => `<td class="p-1 border border-slate-300">
+                  <input type="number" step="0.01" data-row="${row.id}" data-year="${esc(y.year)}" data-field="${k}" oninput="editAccessYearField(this)" value="${esc(y[k])}" class="w-24 rounded border border-slate-300 bg-white px-1.5 py-1 text-right font-mono tabular-nums text-slate-900 focus:outline-none focus:border-emerald-600" />
+                </td>`).join('')}
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function renderAccessUser() {
+      const user = accessUser();
+      const acl = accessAcl();
+      const allowed = accessAllowedRows(user.id);
+      const visible = ACCESS_COLS.filter(c => colPerm(user.id, c.key) !== 'HIDE');
+      const editable = visible.filter(c => colPerm(user.id, c.key) === 'EDIT');
+      const readOnly = visible.filter(c => colPerm(user.id, c.key) === 'VIEW');
+      const hiddenCols = ACCESS_COLS.filter(c => colPerm(user.id, c.key) === 'HIDE');
+
+      if (!allowed.some(r => r.id === accessState.formRowId)) {
+        accessState.formRowId = allowed.length ? allowed[0].id : null;
+      }
+
+      document.getElementById('accessUserBanner').innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="h-9 w-9 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">${esc(user.initials)}</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">${esc(user.name)}</p>
+            <p class="text-[11px] text-slate-600 truncate">${esc(user.role)}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-1 py-1.5">
+            <p class="text-sm font-semibold text-slate-900">${allowed.length}</p>
+            <p class="text-[10px] text-slate-600">rows</p>
+          </div>
+          <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-1 py-1.5">
+            <p class="text-sm font-semibold text-emerald-800">${editable.length}</p>
+            <p class="text-[10px] text-emerald-700">fields</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50 px-1 py-1.5">
+            <p class="text-sm font-semibold text-slate-900">${hiddenCols.length}</p>
+            <p class="text-[10px] text-slate-600">hidden</p>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="block text-[11px] font-medium text-slate-600">Preview as another person</label>
+          <select onchange="selectAccessUser(this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900">
+            ${ACCESS_USERS.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${esc(u.name)} — ${esc(u.role)}</option>`).join('')}
+          </select>
+        </div>
+        <p class="text-[11px] text-slate-600">Scope: ${acl.scope === 'ALL' ? 'all report rows' : acl.scope === 'OWN' ? 'own branch rows only' : 'hand-picked rows only'}</p>
+      `;
+
+      const row = accessState.rows.find(r => r.id === accessState.formRowId) || null;
+      let formHtml = `
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-sm font-semibold text-slate-900">Your fields</p>
+          <span id="accessFilledBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-medium">—</span>
+        </div>`;
+
+      if (!allowed.length) {
+        formHtml += `<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">No rows are shared with this person yet — nothing to fill. Open the admin tab and widen their row scope.</div>`;
+      } else {
+        formHtml += `<div class="space-y-1">
+          <label class="block text-[11px] font-medium text-slate-600">Row you are allowed to fill</label>
+          <select onchange="selectAccessFormRow(this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900">
+            ${allowed.map(r => `<option value="${r.id}" ${r.id === accessState.formRowId ? 'selected' : ''}>${esc(r.branch)} · ${esc(r.para)}</option>`).join('')}
+          </select>
+        </div>`;
+
+        if (row) {
+          const yearlyEditable = ['classified', 'cash', 'other'].filter(k => colPerm(user.id, k) === 'EDIT');
+          const otherEditable = visible.filter(c => !c.yearly && colPerm(user.id, c.key) === 'EDIT').map(c => c.key);
+
+          if (yearlyEditable.length) formHtml += accessYearBlockHtml(row, yearlyEditable);
+          if (otherEditable.length) {
+            formHtml += `<div class="space-y-2">${otherEditable.map(k => accessFieldHtml(row, ACCESS_COLS.find(c => c.key === k))).join('')}</div>`;
+          }
+          if (!yearlyEditable.length && !otherEditable.length) {
+            formHtml += `<div class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">No editable column in this person's scope — the report is read-only for them.</div>`;
+          }
+
+          if (readOnly.length) {
+            formHtml += `<div class="space-y-1.5 pt-2 border-t border-slate-200">
+              <p class="text-[11px] font-semibold text-slate-800">Read-only for you</p>
+              ${readOnly.map(c => `<div class="flex flex-col gap-0.5 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px]">
+                <span class="text-slate-600">${esc(c.label)}</span>
+                <span class="text-slate-900 font-mono tabular-nums break-words">${esc(accessText(row, c.key))}</span>
+              </div>`).join('')}
+            </div>`;
+          }
+
+          if (hiddenCols.length) {
+            formHtml += `<div class="rounded-lg border border-dashed border-slate-300 bg-white p-2.5 text-[11px] text-slate-600">
+              <span class="font-semibold text-slate-800">Not shared with you:</span> ${hiddenCols.map(c => esc(c.label)).join(' · ')}
+            </div>`;
+          }
+        }
+      }
+
+      if (acl.canAddRows) {
+        formHtml += `<button type="button" onclick="addAccessUserRow()" class="w-full px-3 py-1.5 rounded-lg border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-medium hover:bg-emerald-100">+ Add a new row for ${esc(user.branch || 'my branch')}</button>`;
+      }
+
+      document.getElementById('accessUserForm').innerHTML = formHtml;
+      renderAccessUserTable();
+      updateAccessFilledBadge();
+    }
+
+    function renderAccessUserTable() {
+      const user = accessUser();
+      const allowed = accessAllowedRows(user.id);
+      const showCol = k => colPerm(user.id, k) !== 'HIDE';
+      const visible = ACCESS_COLS.filter(c => showCol(c.key));
+      const fixedLeft = ['branch', 'para', 'irregularity', 'action'].filter(showCol);
+      const yearlyKeys = ['classified', 'cash', 'other', 'total', 'rate'].filter(showCol);
+      const knownCols = ['branch', 'para', 'irregularity', 'action', 'classified', 'cash', 'other', 'total', 'rate', 'totalRecovered', 'mgmt', 'bb'];
+      const fixedRight = ['totalRecovered', 'mgmt', 'bb'].filter(showCol)
+        .concat(ACCESS_COLS.filter(c => knownCols.indexOf(c.key) < 0 && showCol(c.key)).map(c => c.key));
+      const hasYears = yearlyKeys.length > 0;
+      const totalCols = 1 + fixedLeft.length + (hasYears ? 1 + yearlyKeys.length : 0) + fixedRight.length;
+      const permTag = k => colPerm(user.id, k) === 'EDIT' ? 'you can edit' : 'read-only';
+      const head = (k, span) => `<th ${span ? 'rowspan="2"' : ''} class="p-1.5 border border-slate-300 text-left align-bottom">
+        <span class="block font-semibold">${esc(accessColLabel(k))}</span>
+        <span class="block text-[10px] font-normal ${colPerm(user.id, k) === 'EDIT' ? 'text-emerald-700' : 'text-slate-500'}">${permTag(k)}</span>
+      </th>`;
+
+      let html = '<thead>';
+      html += `<tr class="bg-slate-100 text-slate-800">
+        <th rowspan="${hasYears ? 2 : 1}" class="p-1.5 border border-slate-300 w-8 align-bottom">#</th>
+        ${fixedLeft.map(k => head(k, hasYears)).join('')}
+        ${hasYears ? `<th colspan="${yearlyKeys.length}" class="p-1.5 border border-slate-300 text-center font-semibold text-slate-900">শ্রেণীকৃত ঋণ আদায় · বার্ষিক (merged inside each report row)</th>` : ''}
+        ${fixedRight.map(k => head(k, hasYears)).join('')}
+      </tr>`;
+      if (hasYears) {
+        html += `<tr class="bg-slate-100 text-slate-800">
+          <th class="p-1.5 border border-slate-300 font-semibold">বছর</th>
+          ${yearlyKeys.map(k => `<th class="p-1.5 border border-slate-300 text-right font-semibold">
+            <span class="block">${esc(accessColLabel(k))}</span>
+            <span class="block text-[10px] font-normal ${colPerm(user.id, k) === 'EDIT' ? 'text-emerald-700' : 'text-slate-500'}">${permTag(k)}</span>
+          </th>`).join('')}
+        </tr>`;
+      }
+      html += '</thead><tbody>';
+
+      if (!allowed.length) {
+        html += `<tr><td colspan="${totalCols}" class="p-4 border border-slate-300 text-center text-slate-600">No rows shared with this person yet.</td></tr>`;
+      }
+
+      let lastSection = null;
+      let n = 0;
+      for (const r of allowed) {
+        if (r.section !== lastSection) {
+          lastSection = r.section;
+          html += `<tr class="bg-emerald-50">
+            <td colspan="${totalCols}" class="p-2 border-2 border-emerald-600 font-semibold text-emerald-900">${esc(r.section)}</td>
+          </tr>`;
+        }
+        n += 1;
+        const isFormRow = r.id === accessState.formRowId;
+        const rowCls = isFormRow ? 'bg-amber-50' : 'bg-white';
+        const sub = hasYears ? 1 + r.years.length : 1;
+        const mergedCell = k => {
+          if (colPerm(user.id, k) === 'EDIT') {
+            return `<td rowspan="${sub}" class="p-1 border border-slate-300 align-top ${k === 'branch' ? 'whitespace-nowrap' : ''}">${accessCellInput(r, k)}</td>`;
+          }
+          return `<td rowspan="${sub}" class="p-2 border border-slate-300 align-top ${k === 'branch' ? 'font-medium whitespace-nowrap' : ''} ${k === 'totalRecovered' ? 'text-right font-mono tabular-nums whitespace-nowrap' : ''}">${esc(accessText(r, k))}</td>`;
+        };
+        const yearCells = y => yearlyKeys.map(k => {
+          const highlight = k === 'total' || k === 'rate';
+          if (colPerm(user.id, k) === 'EDIT') {
+            return `<td class="p-0.5 border border-slate-300 align-middle">${accessYearCellInput(r, y, k)}</td>`;
+          }
+          return `<td class="p-1.5 border border-slate-300 text-right font-mono tabular-nums whitespace-nowrap ${highlight ? 'text-emerald-700 font-semibold' : ''}">${esc(accessYearValue(y, k))}</td>`;
+        }).join('');
+
+        html += `<tr class="${rowCls}">
+          <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${n}</td>
+          ${fixedLeft.map(mergedCell).join('')}
+          ${hasYears ? `<td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-medium">${esc(r.years[0].year)}</td>${yearCells(r.years[0])}` : ''}
+          ${fixedRight.map(mergedCell).join('')}
+        </tr>`;
+
+        if (hasYears) {
+          for (let i = 1; i < r.years.length; i++) {
+            html += `<tr class="${rowCls}">
+              <td class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500">${n}.${i + 1}</td>
+              <td class="p-1.5 border border-slate-300 text-center font-medium whitespace-nowrap">${esc(r.years[i].year)}</td>
+              ${yearCells(r.years[i])}
+            </tr>`;
+          }
+        }
+      }
+
+      html += '</tbody>';
+      document.getElementById('accessUserTable').innerHTML = html;
+      document.getElementById('accessUserNote').textContent =
+        `Same main report grid as Case A · ${allowed.length} of ${accessState.rows.length} rows · ${visible.length} of ${ACCESS_COLS.length} columns · ${ACCESS_COLS.length - visible.length} hidden by policy · green-tinted cells are editable inline — click and type, or use the form on the left; both write to the same row.`;
+    }
+
+    function updateAccessFilledBadge() {
+      const badge = document.getElementById('accessFilledBadge');
+      if (!badge) return;
+      const user = accessUser();
+      const row = accessState.rows.find(r => r.id === accessState.formRowId);
+      if (!row) {
+        badge.textContent = '0 / 0 filled';
+        return;
+      }
+      let total = 0;
+      let filled = 0;
+      for (const c of ACCESS_COLS) {
+        if (colPerm(user.id, c.key) !== 'EDIT') continue;
+        if (c.yearly) {
+          for (const y of row.years) {
+            total += 1;
+            if (String(y[c.key] == null ? '' : y[c.key]).trim() !== '') filled += 1;
+          }
+        } else {
+          total += 1;
+          const raw = row[c.key] == null ? '' : row[c.key];
+          if (c.checkbox ? !!raw : String(raw).trim() !== '') filled += 1;
+        }
+      }
+      badge.textContent = filled + ' / ' + total + ' filled';
+    }
+
+    function editAccessField(el) {
+      const row = accessState.rows.find(r => r.id === el.dataset.row);
+      if (!row) return;
+      const key = el.dataset.field;
+      const col = ACCESS_COLS.find(c => c.key === key);
+      row[key] = (col && col.checkbox) ? !!el.checked : (col && col.numeric) ? Number(el.value || 0) : el.value;
+      renderAccessUserTable();
+      updateAccessFilledBadge();
+    }
+
+    function editAccessYearField(el) {
+      const row = accessState.rows.find(r => r.id === el.dataset.row);
+      if (!row) return;
+      const y = row.years.find(item => item.year === el.dataset.year);
+      if (!y) return;
+      y[el.dataset.field] = Number(el.value || 0);
+      renderAccessUserTable();
+      updateAccessFilledBadge();
+    }
+
+    function accessCellInput(row, key) {
+      const col = ACCESS_COLS.find(c => c.key === key);
+      const raw = row[key] == null ? '' : row[key];
+      const base = 'w-full rounded border border-transparent bg-emerald-50/70 hover:border-emerald-300 focus:border-emerald-600 focus:bg-white focus:outline-none px-1 py-0.5 text-xs text-slate-900';
+      const attrs = `data-row="${row.id}" data-field="${key}" onchange="editAccessCell(this)"`;
+      if (col && col.checkbox) {
+        return `<label class="flex items-center justify-center"><input type="checkbox" ${attrs} ${raw ? 'checked' : ''} class="h-4 w-4 accent-emerald-600" /></label>`;
+      }
+      if (col && col.long) {
+        return `<textarea rows="2" ${attrs} placeholder="—" class="${base} min-w-[10rem] resize-y align-top">${esc(raw)}</textarea>`;
+      }
+      if (col && col.numeric) {
+        return `<input type="number" step="0.01" ${attrs} value="${esc(raw)}" placeholder="0" class="${base} text-right font-mono tabular-nums min-w-[5rem]" />`;
+      }
+      return `<input type="text" ${attrs} value="${esc(raw)}" placeholder="—" class="${base} min-w-[6rem]" />`;
+    }
+
+    function accessYearCellInput(row, y, key) {
+      return `<input type="number" step="0.01" data-row="${row.id}" data-year="${esc(y.year)}" data-field="${key}" onchange="editAccessYearCell(this)" value="${esc(y[key] == null ? '' : y[key])}" class="w-full min-w-[4.5rem] rounded border border-transparent bg-emerald-50/70 hover:border-emerald-300 focus:border-emerald-600 focus:bg-white focus:outline-none px-1 py-0.5 text-right font-mono tabular-nums text-xs text-slate-900" />`;
+    }
+
+    function editAccessCell(el) {
+      const row = accessState.rows.find(r => r.id === el.dataset.row);
+      if (!row) return;
+      const key = el.dataset.field;
+      const col = ACCESS_COLS.find(c => c.key === key);
+      if (!col || colPerm(accessUser().id, key) !== 'EDIT') return;
+      row[key] = col.checkbox ? !!el.checked : col.numeric ? Number(el.value || 0) : el.value;
+      renderAccessUser();
+      setToast(accessColLabel(key) + ' saved into row ' + row.branch + ' · ' + row.para);
+    }
+
+    function editAccessYearCell(el) {
+      const row = accessState.rows.find(r => r.id === el.dataset.row);
+      if (!row) return;
+      const y = row.years.find(item => item.year === el.dataset.year);
+      if (!y) return;
+      if (colPerm(accessUser().id, el.dataset.field) !== 'EDIT') return;
+      y[el.dataset.field] = Number(el.value || 0);
+      renderAccessUser();
+      setToast(accessColLabel(el.dataset.field) + ' saved for ' + el.dataset.year);
+    }
+
+    function selectAccessFormRow(id) {
+      accessState.formRowId = id;
+      renderAccessUser();
+    }
+
+    function addAccessUserRow() {
+      const user = accessUser();
+      const acl = accessAcl();
+      if (!acl.canAddRows) {
+        setToast('This person is not allowed to add rows');
+        return;
+      }
+      accessState.newRowSeq += 1;
+      const id = 'new-' + accessState.newRowSeq;
+      const years = state.years.map(y => ({ year: y.year, classified: 0, cash: 0, other: 0 }));
+      accessState.rows.push({
+        id, section: ACCESS_SECTION_A, branch: user.branch || 'নতুন শাখা', para: '', irregularity: '', action: '',
+        years, totalRecovered: 0, mgmt: '', bb: '', verified: false,
+      });
+      if (acl.scope === 'SELECTED') acl.rows.push(id);
+      accessState.formRowId = id;
+      renderAccessAll();
+      setToast('Blank row added for ' + (user.branch || user.name) + ' — fill it from the form');
+    }
+
+    // =====================================================================
+    // CASE D · ONE BRANCH FILLS 5 NUMERIC FIELDS -> MAIN REPORT
+    // Row scope = রূপসী শাখা only. Visible columns = শ্রেণীকৃত, নগদ, অন্যান্য,
+    // মোট, হার %. Three are typed by the branch, two are computed live, and
+    // the same row store feeds the main report table (and Case C).
+    // =====================================================================
+    // =====================================================================
+    // CASE D · THE PERSON AND COLUMNS COME FROM THE CASE A HANDOFF
+    // Same rows, same formulas as Case A — no second copy of the data.
+    // =====================================================================
+    const branchState = {
+      userId: 'rakib',
+      rowIds: ['r1'],
+      rowId: 'r1',
+      handoffRowId: 'r1',
+      fields: ['classified', 'cash', 'other', 'total', 'rate'],
+    };
+
+    function branchOfficer() {
+      return ACCESS_USERS.find(u => u.id === branchState.userId) || ACCESS_USERS[0];
+    }
+
+    function branchRows() {
+      return accessState.rows.filter(r => branchState.rowIds.indexOf(r.id) >= 0);
+    }
+
+    function branchRow() {
+      const rows = branchRows();
+      return rows.find(r => r.id === branchState.rowId) || rows[0] || null;
+    }
+
+    function branchFields() {
+      return branchState.fields.map(k => {
+        const col = ACCESS_COLS.find(c => c.key === k);
+        if (!col) return null;
+        return { key: k, label: shortLabel(k), full: col.label, kind: col.computed ? 'auto' : 'edit', col };
+      }).filter(Boolean);
+    }
+
+    function branchTotal(y) {
+      return Number(y.cash || 0) + Number(y.other || 0);
+    }
+
+    function branchRateText(y) {
+      if (!Number(y.classified)) return '—';
+      return ((branchTotal(y) / Number(y.classified)) * 100).toFixed(1) + '%';
+    }
+
+    function branchValue(col, y, row) {
+      if (col.yearly) {
+        if (col.key === 'total') return fmt(branchTotal(y));
+        if (col.key === 'rate') return branchRateText(y);
+        if (y[col.key] == null || y[col.key] === '') return '—';
+        return col.numeric ? fmt(y[col.key]) : String(y[col.key]);
+      }
+      if (col.checkbox) return row[col.key] ? '✓ হ্যাঁ' : '—';
+      if (col.key === 'totalRecovered') return fmt(row[col.key]) + ' লক্ষ';
+      return String(row[col.key] == null || row[col.key] === '' ? '—' : row[col.key]);
+    }
+
+    function branchYearEl(row, y, col) {
+      const attrs = `data-bs-row="${row.id}" data-bs-year="${esc(y.year)}" data-bs-field="${col.key}"`;
+      if (col.computed) {
+        return `<input type="text" readonly tabindex="-1" ${attrs} value="${esc(branchValue(col, y, row))}" title="${esc(col.label)}"
+          class="w-full min-w-[5rem] rounded-md border border-slate-200 bg-slate-100 px-1.5 py-1 text-right font-mono tabular-nums text-xs text-emerald-800 font-semibold cursor-default" />`;
+      }
+      if (col.checkbox) {
+        return `<label class="flex items-center justify-center"><input type="checkbox" ${attrs} ${y[col.key] ? 'checked' : ''} onchange="branchEdit(this)" class="h-4 w-4 accent-emerald-600" /></label>`;
+      }
+      if (col.numeric) {
+        return `<input type="number" step="0.01" ${attrs} value="${esc(y[col.key] == null ? '' : y[col.key])}" oninput="branchEdit(this)"
+          class="w-full min-w-[5rem] rounded-md border border-emerald-300 bg-emerald-50/70 px-1.5 py-1 text-right font-mono tabular-nums text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none" />`;
+      }
+      return `<input type="text" ${attrs} value="${esc(y[col.key] == null ? '' : y[col.key])}" oninput="branchEdit(this)"
+        class="w-full min-w-[7rem] rounded-md border border-emerald-300 bg-emerald-50/70 px-1.5 py-1 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none" />`;
+    }
+
+    function branchRowEl(row, col, editable) {
+      const attrs = `data-bs-row="${row.id}" data-bs-field="${col.key}"`;
+      if (!editable) {
+        return `<input type="text" readonly tabindex="-1" ${attrs} value="${esc(branchValue(col, null, row))}"
+          class="w-full min-w-[6rem] rounded-md border border-slate-200 bg-slate-100 px-1.5 py-1 text-xs text-slate-700 cursor-default" />`;
+      }
+      if (col.checkbox) {
+        return `<label class="inline-flex items-center gap-1.5 text-xs text-slate-800"><input type="checkbox" ${attrs} ${row[col.key] ? 'checked' : ''} onchange="branchEdit(this)" class="h-4 w-4 accent-emerald-600" /><span>হ্যাঁ</span></label>`;
+      }
+      if (col.numeric) {
+        return `<input type="number" step="0.01" ${attrs} value="${esc(row[col.key] == null ? '' : row[col.key])}" oninput="branchEdit(this)"
+          class="w-full rounded-md border border-emerald-300 bg-emerald-50/70 px-1.5 py-1 text-right font-mono tabular-nums text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none" />`;
+      }
+      return `<input type="text" ${attrs} value="${esc(row[col.key] == null ? '' : row[col.key])}" oninput="branchEdit(this)"
+        class="w-full rounded-md border border-emerald-300 bg-emerald-50/70 px-1.5 py-1 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none" />`;
+    }
+
+    function renderBranchEntry() {
+      const el = id => document.getElementById(id);
+      const officer = branchOfficer();
+      const rows = branchRows();
+      const row = branchRow();
+      const fields = branchFields();
+      const yearly = fields.filter(f => f.col.yearly);
+      const rowLevel = fields.filter(f => !f.col.yearly);
+
+      el('branchIdentity').innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="h-9 w-9 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">${esc(officer.initials)}</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">${esc(officer.name)}</p>
+            <p class="text-[11px] text-slate-600 truncate">${esc(officer.role)}</p>
+          </div>
+        </div>`;
+
+      if (!row) {
+        el('branchRowPicker').innerHTML = `<div class="rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] text-amber-900">
+          কোনো সারি assign করা নেই — Case A ট্যাবে একটি সারি বেছে “Assign &amp; open Case D” চাপুন।</div>`;
+        el('branchRowFields').innerHTML = '';
+        el('branchEntryTable').innerHTML = '';
+        el('branchEntryTableWrap').classList.add('hidden');
+        el('branchReportTable').innerHTML = '';
+        return;
+      }
+      branchState.rowId = row.id;
+
+      el('branchRowPicker').innerHTML = rows.map(r => {
+        const active = r.id === row.id;
+        return `<button type="button" onclick="selectBranchRow('${r.id}')" class="w-full text-left flex items-center justify-between gap-2 p-2 rounded-lg border ${active ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}">
+          <span class="min-w-0">
+            <span class="block text-slate-900 font-semibold truncate">${esc(r.branch)} · ${esc(r.para)}</span>
+            <span class="block text-[11px] text-slate-600 truncate">${esc(r.section)}</span>
+          </span>
+          <span class="shrink-0 px-1.5 py-0.5 rounded ${active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'} text-[10px] font-semibold">${active ? 'লিখছেন' : 'নির্বাচন'}</span>
+        </button>`;
+      }).join('');
+
+      el('branchRowFields').innerHTML = rowLevel.map(f => `
+        <label class="block space-y-1 text-xs">
+          <span class="text-slate-700 font-medium">${esc(f.label)} <span class="text-slate-400">(${f.col.checkbox ? 'checkbox' : f.col.numeric ? 'number' : 'text'})</span></span>
+          ${branchRowEl(row, f.col, true)}
+        </label>`).join('');
+
+      el('branchEntryTableWrap').classList.toggle('hidden', !yearly.length);
+      el('branchEntryTable').innerHTML = yearly.length ? `
+        <thead>
+          <tr class="bg-slate-100 text-slate-800">
+            <th class="p-2 border border-slate-300 text-left align-bottom">বছর</th>
+            ${yearly.map(f => `<th class="p-2 border border-slate-300 text-right align-bottom ${f.kind === 'edit' ? 'text-emerald-800' : 'text-slate-500'}" title="${esc(f.full)}">${esc(f.label)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${row.years.map(y => `<tr class="bg-white">
+            <td class="p-2 border border-slate-300 font-medium whitespace-nowrap">${esc(y.year)}</td>
+            ${yearly.map(f => `<td class="p-1 border border-slate-300 align-middle">${branchYearEl(row, y, f.col)}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>` : '';
+
+      const bannerCols = 3 + rowLevel.length + (yearly.length ? 1 + yearly.length : 0);
+      let body = '';
+      let lastSection = null;
+      let n = 0;
+      for (const r of accessState.rows) {
+        if (r.section !== lastSection) {
+          lastSection = r.section;
+          body += `<tr class="bg-emerald-50"><td colspan="${bannerCols}" class="p-2 border-2 border-emerald-600 font-semibold text-emerald-900">${esc(r.section)}</td></tr>`;
+        }
+        n += 1;
+        const mine = branchState.rowIds.indexOf(r.id) >= 0;
+        const rspan = r.years.length;
+        r.years.forEach((y, i) => {
+          body += `<tr class="${mine ? 'bg-amber-50' : 'bg-white'}">`;
+          if (i === 0) {
+            body += `<td rowspan="${rspan}" class="p-1.5 border border-slate-300 bg-slate-50 text-center font-mono text-slate-500 align-top">${n}</td>
+              <td rowspan="${rspan}" class="p-2 border border-slate-300 align-top whitespace-nowrap ${mine ? 'font-semibold text-slate-900' : 'font-medium text-slate-700'}">${esc(r.branch)}${mine ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-200 text-amber-900 text-[9px] font-semibold align-middle">আপনি</span>' : ''}</td>
+              <td rowspan="${rspan}" class="p-2 border border-slate-300 align-top whitespace-nowrap">${esc(r.para)}</td>`;
+            body += rowLevel.map(f => `<td rowspan="${rspan}" class="p-1 border border-slate-300 align-top ${f.col.checkbox ? 'text-center' : ''}">${branchRowEl(r, f.col, mine && r.id === row.id)}</td>`).join('');
+          }
+          body += `<td class="p-2 border border-slate-300 text-center font-medium whitespace-nowrap">${esc(y.year)}</td>`;
+          body += yearly.map(f => {
+            if (mine) return `<td class="p-1 border border-slate-300 align-middle">${branchYearEl(r, y, f.col)}</td>`;
+            return `<td class="p-1.5 border border-slate-300 text-right font-mono tabular-nums whitespace-nowrap ${f.kind === 'auto' ? 'font-semibold text-slate-900' : 'text-slate-700'}">${esc(branchValue(f.col, y, r))}</td>`;
+          }).join('');
+          body += '</tr>';
+        });
+      }
+
+      el('branchReportTable').innerHTML = `
+        <thead>
+          <tr class="bg-slate-100 text-slate-800">
+            <th ${yearly.length ? 'rowspan="2"' : ''} class="p-1.5 border border-slate-300 w-8 text-left align-bottom">#</th>
+            <th ${yearly.length ? 'rowspan="2"' : ''} class="p-1.5 border border-slate-300 text-left align-bottom">শাখা</th>
+            <th ${yearly.length ? 'rowspan="2"' : ''} class="p-1.5 border border-slate-300 text-left align-bottom">পৃষ্ঠা</th>
+            ${rowLevel.map(f => `<th ${yearly.length ? 'rowspan="2"' : ''} class="p-1.5 border border-slate-300 text-left align-bottom">${esc(f.label)}</th>`).join('')}
+            ${yearly.length ? `<th colspan="${1 + yearly.length}" class="p-1.5 border border-slate-300 text-center font-semibold">বার্ষিক ঘর</th>` : ''}
+          </tr>
+          ${yearly.length ? `<tr class="bg-slate-100 text-slate-800">
+            <th class="p-1.5 border border-slate-300 text-left">বছর</th>
+            ${yearly.map(f => `<th class="p-1.5 border border-slate-300 text-right ${f.kind === 'auto' ? 'text-emerald-700' : ''}">${esc(f.label)}</th>`).join('')}
+          </tr>` : ''}
+        </thead>
+        <tbody>${body}</tbody>`;
+
+      syncBranchUI();
+    }
+
+    function syncBranchUI() {
+      document.querySelectorAll('#view-branch [data-bs-field]').forEach(el => {
+        if (el === document.activeElement) return;
+        const row = accessState.rows.find(x => x.id === el.dataset.bsRow);
+        if (!row) return;
+        const col = ACCESS_COLS.find(c => c.key === el.dataset.bsField);
+        if (!col) return;
+        if (col.yearly) {
+          const y = row.years.find(v => v.year === el.dataset.bsYear);
+          if (!y) return;
+          if (col.checkbox) el.checked = !!y[col.key];
+          else el.value = branchValue(col, y, row);
+        } else if (col.checkbox) {
+          el.checked = !!row[col.key];
+        } else {
+          el.value = row[col.key] == null ? '' : String(row[col.key]);
+        }
+      });
+    }
+
+    function branchEdit(el) {
+      const row = accessState.rows.find(r => r.id === el.dataset.bsRow);
+      if (!row) return;
+      const col = ACCESS_COLS.find(c => c.key === el.dataset.bsField);
+      if (!col || col.computed) return;
+      const val = col.checkbox ? !!el.checked : col.numeric ? Number(el.value || 0) : el.value;
+      let where;
+      if (col.yearly) {
+        const y = row.years.find(v => v.year === el.dataset.bsYear);
+        if (!y) return;
+        y[col.key] = val;
+        where = y.year;
+      } else {
+        row[col.key] = val;
+        where = row.branch + ' · ' + row.para;
+      }
+      syncBranchUI();
+      const st = document.getElementById('branchSaveState');
+      if (st) {
+        st.textContent = '✓ ' + where + ' · ' + shortLabel(col.key);
+        st.className = 'text-[11px] font-medium text-emerald-700';
+      }
+    }
+
+    function selectBranchRow(id) {
+      branchState.rowId = id;
+      renderBranchEntry();
+      const row = branchRow();
+      setToast((row ? row.branch + ' · ' + row.para : '') + ' — ফর্ম প্রস্তুত');
+    }
+
+    renderBranchEntry();
+    renderAllCaseA();
+    setBbMode('KEYED_MATRIX');
+    renderAccessAll();
+    setAccessSubView('admin');
+  </script>
+</body>
+</html>
