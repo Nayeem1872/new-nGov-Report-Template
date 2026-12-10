@@ -24,6 +24,7 @@ import type {
   PresetKind,
   ReportRow,
   Scope,
+  SheetPick,
   SheetTemplate,
   SubMode,
 } from './types';
@@ -52,6 +53,8 @@ export interface AppState {
   /** snapshot of the live sheet; the sheet is the source of truth for Case D. */
   sheet: SheetDoc | null;
   assignment: Assignment | null;
+  /** whatever the user dragged on the sheet with the mouse, waiting for OK. */
+  sheetPick: SheetPick | null;
   /** which sheet template Case A renders. */
   sheetTemplate: SheetTemplate;
   /** true once the user picks rows/columns themselves; until then defaults follow the sheet. */
@@ -84,6 +87,7 @@ export function createInitialState(): AppState {
     customCols: [],
     sheet: null,
     assignment: null,
+    sheetPick: null,
     sheetTemplate: 'ngov',
     assignmentPinned: false,
     branch: {
@@ -119,6 +123,8 @@ export interface Actions {
   syncSheet(doc: SheetDoc): void;
   setSheetCell(row: number, col: number, value: string | number): void;
   setAssignment(patch: Partial<Assignment>): void;
+  setSheetPick(pick: SheetPick | null): void;
+  applySheetPick(): void;
   setSheetTemplate(template: SheetTemplate): void;
   sendToCaseD(): void;
   setAccessSubView(view: AccessSubView): void;
@@ -345,11 +351,38 @@ export function NgovProvider({ children }: { children: ReactNode }) {
         };
       }),
 
+    setSheetPick: (sheetPick) => update((s) => ({ ...s, sheetPick })),
+
+    applySheetPick: () =>
+      update((s) => {
+        const pick = s.sheetPick;
+        if (!pick) return s;
+        const next: Assignment = {
+          userId: s.assignment?.userId ?? s.branch.userId,
+          sheetRows: pick.rows.length ? pick.rows : (s.assignment?.sheetRows ?? []),
+          cols: pick.cols.length ? pick.cols : (s.assignment?.cols ?? []),
+        };
+        const rowId = s.sheet?.rows.find((r) => r.index === next.sheetRows[0])?.rowId ?? null;
+        return {
+          ...s,
+          assignment: next,
+          assignmentPinned: true,
+          sheetPick: null,
+          branch: {
+            ...s.branch,
+            userId: next.userId,
+            handoffRowId: rowId ?? s.branch.handoffRowId,
+          },
+          toast: `${next.sheetRows.length}টি সারি · ${next.cols.length}টি কলাম বাছা হয়েছে — উপরে tick দেখা যাচ্ছে`,
+        };
+      }),
+
     setSheetTemplate: (sheetTemplate) =>
       update((s) => ({
         ...s,
         sheetTemplate,
         sheet: null,
+        sheetPick: null,
         assignmentPinned: false,
         assignment: null,
         toast:

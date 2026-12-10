@@ -1,10 +1,26 @@
 import { USERS } from '../data';
 import { shortLabel } from '../lib/format';
+import { addSheetColumn, addSheetRow } from '../lib/sheetCommands';
+import { colLetter } from '../lib/sheetDoc';
 import { useStore } from '../store';
 import { MultiSelect } from './MultiSelect';
 
 const CHIP =
   'rounded bg-emerald-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800 whitespace-nowrap';
+
+/** "6–8, 11" from a list of positions. */
+function span(values: number[], fmt: (n: number) => string): string {
+  const list = [...values].sort((a, b) => a - b);
+  const out: string[] = [];
+  let i = 0;
+  while (i < list.length) {
+    let j = i;
+    while (j + 1 < list.length && list[j + 1] === list[j] + 1) j += 1;
+    out.push(j - i >= 1 ? `${fmt(list[i])}–${fmt(list[j])}` : fmt(list[i]));
+    i = j + 1;
+  }
+  return out.join(', ');
+}
 
 /**
  * Case A -> Case D handoff, driven by the live sheet: every row and column that
@@ -92,6 +108,44 @@ export function HandoffBar() {
         </button>
       </div>
 
+      {state.sheetPick && (
+        <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-emerald-300 bg-white px-2 py-1 text-[11px]">
+          <span className="font-semibold text-emerald-950 whitespace-nowrap">শীটে বাছা:</span>
+          <span className="text-slate-800 whitespace-nowrap">
+            সারি{' '}
+            {state.sheetPick.rows.length
+              ? span(
+                  state.sheetPick.rows.map((r) => r + 1),
+                  String,
+                )
+              : '—'}
+          </span>
+          <span className="text-slate-400">·</span>
+          <span className="text-slate-800 whitespace-nowrap">
+            কলাম {state.sheetPick.cols.length ? span(state.sheetPick.cols, colLetter) : '—'}
+          </span>
+          <span className="text-slate-500 whitespace-nowrap">
+            ({state.sheetPick.rows.length} সারি × {state.sheetPick.cols.length} কলাম)
+          </span>
+          <button
+            type="button"
+            onClick={actions.applySheetPick}
+            title="এই সারি ও কলাম দুটি ড্রপডাউনেই tick হয়ে যাবে"
+            className="ml-auto rounded bg-emerald-600 px-2 py-0.5 font-semibold text-white hover:bg-emerald-700 whitespace-nowrap"
+          >
+            ✓ ঠিক আছে
+          </button>
+          <button
+            type="button"
+            onClick={() => actions.setSheetPick(null)}
+            title="বাছা বাতিল"
+            className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-slate-600 hover:bg-slate-100"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
         <MultiSelect
           title="সারি"
@@ -105,6 +159,7 @@ export function HandoffBar() {
           onToggle={toggleRow}
           onAll={() => actions.setAssignment({ sheetRows: doc.rows.map((r) => r.index) })}
           onNone={() => actions.setAssignment({ sheetRows: [] })}
+          actions={[{ label: '＋ নতুন সারি', onClick: addSheetRow }]}
           searchable
           footer="শীটে সারিতে ক্লিক করলে শুধু সেই সারিটি বাছা হয়; একাধিক সারি এখান থেকে tick করুন।"
         />
@@ -114,16 +169,19 @@ export function HandoffBar() {
           options={doc.columns.map((c) => ({
             value: c.index,
             label: c.label,
-            hint: `কলাম ${c.index + 1}`,
+            hint: `কলাম ${colLetter(c.index)}`,
             tag: c.numeric ? 'number' : 'text',
           }))}
           selected={a.cols}
           onToggle={toggleCol}
           onAll={() => actions.setAssignment({ cols: doc.columns.map((c) => c.index) })}
           onNone={() => actions.setAssignment({ cols: [] })}
-          actions={[{ label: 'শুধু অঙ্ক', onClick: () => actions.setAssignment({ cols: numericCols }) }]}
+          actions={[
+            { label: 'শুধু অঙ্ক', onClick: () => actions.setAssignment({ cols: numericCols }) },
+            { label: '＋ নতুন কলাম', onClick: addSheetColumn },
+          ]}
           searchable
-          footer="tick করা কলাম শীটে হালকা সবুজ দেখায় — ওই ঘরগুলোই তিনি Case D-তে লিখবেন।"
+          footer="কলামের নাম শীটের হেডিং থেকে আসে — উপরে দুটি হেডিং সারি দিলে নাম হয় “২০২৪ › টাকা”। tick করা কলাম শীটে হালকা সবুজ দেখায়।"
         />
       </div>
 
@@ -133,7 +191,7 @@ export function HandoffBar() {
           'শীটে নতুন কলাম বা সারি যোগ করলে সেটিও সাথে সাথে এখানে আসবে — যেকোনো সারির যেকোনো কলাম যে কাউকে দেওয়া যাবে, একসাথে একাধিক সারিও। সবুজ ঘর = এই ব্যক্তি ওখানে লিখতে পারবেন।'
         }
       >
-        সারিতে ক্লিক = সারি বাছা · সবুজ ঘর = Case D-তে লেখা যাবে · নতুন সারি/কলাম নিজেই তালিকায় আসে
+        শীটে মাউসে টেনে ঘর বাছুন → “✓ ঠিক আছে” চাপলে ওই সারি ও কলাম দুটোই tick হয় · সবুজ ঘর = Case D-তে লেখা যাবে
       </p>
     </div>
   );

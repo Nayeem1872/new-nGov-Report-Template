@@ -10,6 +10,7 @@ import { buildSheetLayout, type SheetMerge } from '../lib/sheetLayout';
 import { buildBalanceSheetLayout } from '../lib/balanceSheet';
 import { buildBlankLayout } from '../lib/blankSheet';
 import { buildPsiLayout } from '../lib/psiReport';
+import { setSheetRunner } from '../lib/sheetCommands';
 import type { SheetTemplate } from '../types';
 import {
   deriveDoc,
@@ -103,6 +104,12 @@ export function SheetEditor() {
     const workbook = univerAPI.createWorkbook({});
     const sheet = workbook.getActiveSheet();
     sheetRef.current = sheet as unknown as SheetHandle;
+    setSheetRunner((cmd) => {
+      const live = sheetRef.current;
+      if (!live) return;
+      if (cmd === 'row') live.insertRowAfter(live.getLastRow());
+      else live.insertColumnAfter(live.getLastColumn());
+    });
     const s0 = storeRef.current.state;
     const stamp = sheetStamp(s0);
     const saved = s0.sheet;
@@ -192,13 +199,17 @@ export function SheetEditor() {
 
     // Paint the handoff conditions: ticked columns light green, the picked row a
     // step darker, and their intersection the strongest green.
+    // A fill hides the cell lines, so the blank sheet clears the body instead of
+    // painting it white and keeps normal Excel gridlines. setBackground asks for
+    // a string but Univer accepts null as "no fill".
+    const clearFill = (s0.sheetTemplate === 'blank' ? null : WHITE) as unknown as string;
     const paint = (assignment: Assignment | null) => {
       const doc = readDoc();
       const bodyStart = base.headerRows;
       const bodyEnd = Math.max(doc.values.length - 1, bodyStart);
       const span = bodyEnd - bodyStart + 1;
       if (span <= 0) return;
-      sheet.getRange(bodyStart, 0, span, doc.colCount).setBackground(WHITE);
+      sheet.getRange(bodyStart, 0, span, doc.colCount).setBackground(clearFill);
       const cols = assignment
         ? [...new Set(assignment.cols)].filter((c) => c >= 0 && c < doc.colCount).sort((a, b) => a - b)
         : [];
@@ -243,11 +254,14 @@ export function SheetEditor() {
     mirror();
     const firstDoc = readDoc();
     paint(
-      storeRef.current.state.assignment ?? {
-        userId: s0.branch.userId,
-        sheetRows: [firstDoc.rows[0]?.index ?? base.headerRows],
-        cols: firstDoc.columns.filter((c) => c.numeric && c.fillRate >= 0.5).map((c) => c.index),
-      },
+      storeRef.current.state.assignment ??
+        (s0.sheetTemplate === 'blank'
+          ? null
+          : {
+              userId: s0.branch.userId,
+              sheetRows: [firstDoc.rows[0]?.index ?? base.headerRows],
+              cols: firstDoc.columns.filter((c) => c.numeric && c.fillRate >= 0.5).map((c) => c.index),
+            }),
     );
 
     let timer = 0;
@@ -280,12 +294,33 @@ export function SheetEditor() {
       schedule();
     });
 
-    // Clicking any cell of a row picks that row (and its merged block) for Case D.
+    // Dragging the mouse over cells reads that rectangle into the store, so the
+    // handoff bar can offer an OK button for exactly those rows and columns.
+    // A single cell still picks its row (and merged block) straight away.
     const onSelection = univerAPI.addEvent(univerAPI.Event.SelectionChanged, (params) => {
-      const startRow = params.selections?.[0]?.startRow;
-      if (typeof startRow !== 'number') return;
-      const doc = storeRef.current.state.sheet ?? base;
-      const anchor = mergeAnchor('merges' in doc ? doc.merges : base.merges, startRow);
+      const sel = (params.selections?.[0] ?? null) as
+        | {
+            startRow?: number;
+            endRow?: number;
+            startColumn?: number;
+            endColumn?: number;
+            range?: { startRow: number; endRow: number; startColumn: number; endColumn: number };
+          }
+        | null;
+      const box = sel?.range ?? sel;
+      if (!box || typeof box.startRow !== 'number' || typeof box.startColumn !== 'number') return;
+      const r1 = Math.min(box.startRow, box.endRow ?? box.startRow);
+      const r2 = Math.max(box.startRow, box.endRow ?? box.startRow);
+      const c1 = Math.min(box.startColumn, box.endColumn ?? box.startColumn);
+      const c2 = Math.max(box.startColumn, box.endColumn ?? box.startColumn);
+      const doc = storeRef.current.state.sheet ?? readDoc();
+      if (r1 !== r2 || c1 !== c2) {
+        const rows = doc.rows.filter((x) => x.index >= r1 && x.index <= r2).map((x) => x.index);
+        const cols = doc.columns.filter((x) => x.index >= c1 && x.index <= c2).map((x) => x.index);
+        if (rows.length || cols.length) storeRef.current.actions.setSheetPick({ rows, cols });
+        return;
+      }
+      const anchor = mergeAnchor(doc.merges, r1);
       if (anchor < base.headerRows) return;
       if (storeRef.current.state.assignment?.sheetRows.includes(anchor)) return;
       storeRef.current.actions.setAssignment({ sheetRows: [anchor] });
@@ -297,6 +332,7 @@ export function SheetEditor() {
       onSelection.dispose();
       if (paintRef.current === paint) paintRef.current = null;
       sheetRef.current = null;
+      setSheetRunner(null);
       queueMicrotask(() => {
         univer.dispose();
         container.remove();

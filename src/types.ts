@@ -71,6 +71,13 @@ export interface BranchScenario {
   fields: string[];
 }
 
+/** The rectangle the user dragged on the sheet, as assignable rows + columns. */
+export interface SheetPick {
+  /** sheet rows (0-based, merge blocks already resolved) */
+  rows: number[];
+  cols: number[];
+}
+
 export interface RowSection {
   section: string;
   items: ReportRow[];

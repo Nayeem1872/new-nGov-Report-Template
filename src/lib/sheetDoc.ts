@@ -118,14 +118,33 @@ export function deriveDoc(seed: SheetDocSeed): SheetDoc {
   });
 
   const columnLabels = seed.columnLabels ?? {};
+  /** First row with text in the leading column: where the written table starts. */
+  let firstLead = -1;
+  for (let r = headerRows; r < values.length; r++) {
+    if (String(values[r]?.[0] ?? '').trim()) {
+      firstLead = r;
+      break;
+    }
+  }
+  /** Every text row above the table is a heading, top to bottom. A merged
+   *  heading (one group over several columns) counts for each of its columns,
+   *  so a column can carry a nested heading: "2024 › টাকা". */
+  const tableStart = firstLead > 0 ? firstLead : headerRows;
+  const headPath = (c: number): string[] => {
+    const out: string[] = [];
+    for (let r = 0; r < tableStart; r++) {
+      const m = merges.find((x) => x.r1 <= r && r <= x.r2 && x.c1 <= c && c <= x.c2);
+      const v = String(values[m ? m.r1 : r]?.[m ? m.c1 : c] ?? '').trim();
+      if (v && out[out.length - 1] !== v) out.push(v);
+    }
+    return out;
+  };
   const used = new Set<string>();
   const columns: SheetColumnMeta[] = Array.from({ length: colCount }, (_, c) => {
     let label = columnLabels[c] ?? '';
     if (!label) {
-      for (let r = 0; r < headerRows; r++) {
-        const v = String(values[r]?.[c] ?? '').trim();
-        if (v) label = v;
-      }
+      const path = headPath(c);
+      if (path.length) label = path.join(' › ');
     }
     if (!label) {
       const field = columnFields[c];

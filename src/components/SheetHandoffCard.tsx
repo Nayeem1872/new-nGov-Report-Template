@@ -12,6 +12,23 @@ const READONLY =
 
 const COMPUTED = new Set(['total', 'rate']);
 
+/** "2024 › টাকা": the first part is the column heading, the rest are its nested
+ *  headings, read from the heading rows above the table in the sheet. */
+function LabelPath({ label }: { label: string }) {
+  const parts = label.split(' › ');
+  return (
+    <>
+      {parts[0]}
+      {parts.slice(1).map((p, i) => (
+        <span key={`${p}-${i}`} className="text-slate-600 text-[11px] font-normal">
+          <span className="mx-0.5 text-slate-400">›</span>
+          {p}
+        </span>
+      ))}
+    </>
+  );
+}
+
 /** One assigned sheet row (all rows of its merged block) as an editable form. */
 function RowBlock({
   doc,
@@ -82,7 +99,7 @@ function RowBlock({
                   return (
                     <label key={c.index} className="block space-y-1 text-xs">
                       <span className="text-slate-700 font-medium">
-                        {c.label}{' '}
+                        <LabelPath label={c.label} />{' '}
                         <span className="text-slate-400">
                           ({computed ? 'auto' : c.numeric ? 'number' : 'text'})
                         </span>
